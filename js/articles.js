@@ -1,11 +1,11 @@
 /* Local illustrated images (index 0-3). Custom/database articles can still use a full URL. */
 const IMG = [
-  "themulbeleaf/img-sketching.webp", "themulbeleaf/img-journaling.webp",
-  "themulbeleaf/img-pens.webp", "themulbeleaf/img-paper.webp"
+  "thedaydiary/img-sketching.webp", "thedaydiary/img-journaling.webp",
+  "thedaydiary/img-pens.webp", "thedaydiary/img-paper.webp"
 ];
 
 const u = (i, w = 1000) => {
-  if (typeof i === "string" && (i.startsWith("http") || i.startsWith("data:") || i.startsWith("themulbeleaf/"))) return i;
+  if (typeof i === "string" && (i.startsWith("http") || i.startsWith("data:") || i.startsWith("thedaydiary/"))) return i;
   const idx = typeof i === "number" ? i : 0;
   return IMG[idx % IMG.length];
 };
@@ -43,535 +43,670 @@ const guide = (g) => [
   ["p", "<em>Some links may be affiliate links. Prices and availability change, so check the current listing before you buy.</em>"]
 ];
 
-const link = (id, text) => `<a href="article.html?id=${id}">${text}</a>`;
+const link = (id, text) => `<a href="article.html?id=${encodeURIComponent(id)}">${text}</a>`;
 
-// Default articles array with author and date
-const DEFAULT_ARTICLES = [
-  {
-    id: "beginner-sketching-starter-kit",
-    seo_title: "Drawing Supplies for Beginners: 5 Essentials to Start Sketching",
-    seo_description: "A simple sketching starter kit for beginners: a few graphite pencils, an eraser, a sharpener and a sketchbook. What to buy first and what can wait.",
-    cat: "sketching",
-    tags: ["beginners", "pencils", "sketchbook"],
-    img: 0,
-    min: 6,
-    author: "The Day Diary Editorial",
-    date: "October 15, 2026",
-    title: "Drawing Supplies for Beginners: 5 Essentials You Actually Need",
-    ex: "Starting drawing? These five affordable essentials are enough for beginner sketches, plus the supplies you can skip until you need them.",
-    body: [
-      ["p", "You can begin sketching without buying a large art set. A few graphite pencils, a sketchbook, an eraser and a sharpener cover the basics for learning lines, shapes and shading. Start with tools you will use regularly, then add specialist supplies when a drawing technique calls for them."],
-      ["h", "5 Essential Drawing Supplies for Beginners"],
-      ["ul", [
-        `<strong>Graphite pencils (HB, 2B, 4B):</strong> a small range gives you light construction lines and darker shading. ${aff("Browse graphite sketching pencil sets", "graphite sketching pencil set")}.`,
-        `<strong>A sketchbook:</strong> choose general-purpose paper that feels good under your hand. ${aff("See beginner sketchbooks", "sketchbook for beginners")}.`,
-        `<strong>A kneaded eraser:</strong> it lifts graphite gently without leaving crumbs. ${aff("Check kneaded erasers", "kneaded eraser")}.`,
-        `<strong>A precision eraser:</strong> useful for crisp highlights and small corrections. ${aff("See precision erasers", "Tombow Mono Zero eraser")}.`,
-        `<strong>A good sharpener:</strong> a sharp point makes every pencil feel better. ${aff("Browse pencil sharpeners", "pencil sharpener for artists")}.`
-      ]],
-      ["img", 0, "A small, versatile kit often goes further than a full drawer of supplies."],
-      ["h", "Drawing Supplies You Can Skip at First"],
-      ["p", "Skip the giant 72-piece sets, the full range of blending stumps and expensive markers for now. Spend your first few weeks learning how pressure, grip and different pencil grades change a line, because that skill matters more than any tool. Once you know you love drawing, you can add fineliners, markers or watercolor with a clear idea of why you want them."],
-      ["q", "The best sketchbook is the one you are happy to fill with bad drawings."],
-      ["h", "Easy Drawing Practice Ideas for Beginners"],
-      ["ul", [
-        "Draw for ten minutes a day, even if it is just a mug or your hand.",
-        "Fill pages without tearing them out. Progress is easier to see in a full book.",
-        "Date each page so you can look back and notice how much you have improved."
-      ]],
-      ["p", `When you are ready to upgrade, our guides to the ${link("best-drawing-pencils-for-beginners", "best drawing pencils for beginners")} and the ${link("best-sketchbooks-for-beginners", "best sketchbooks for beginners")} are a good next step.`]
-    ]
-  },
-  {
-    id: "how-to-start-a-bullet-journal",
-    seo_title: "How to Start a Bullet Journal for Beginners: Simple Setup",
-    seo_description: "How to start a bullet journal: the few supplies you need, the pages to set up first and simple habits that make journaling easy to keep up.",
-    cat: "journaling",
-    tags: ["bullet-journal", "beginners", "notebooks"],
-    img: 1,
-    min: 6,
-    author: "Amina R.",
-    date: "October 18, 2026",
-    title: "How to Start a Bullet Journal: A Simple Beginner Setup",
-    ex: "Learn the simple bullet journal setup, what pages to create first, and how to keep planning without making it complicated.",
-    body: [
-      ["p", "A bullet journal is a customizable notebook for keeping tasks, plans, notes and reminders in one place. The easiest beginner setup is intentionally simple: use a notebook and pen, create a few practical pages, and adjust the system as you discover what helps you."],
-      ["h", "Bullet Journal Supplies: What You Need to Start"],
-      ["ul", [
-        `<strong>A dotted notebook:</strong> the dots guide your lines without getting in the way. ${aff("Browse dotted notebooks", "dotted notebook A5")}.`,
-        `<strong>A pen you love writing with:</strong> a smooth gel pen or fineliner works well. ${aff("See gel pens for journaling", "gel pens for journaling")}.`,
-        `<strong>A ruler:</strong> handy for tidy boxes and columns. ${aff("Check clear rulers", "clear ruler 30cm")}.`,
-        `<strong>Optional extras:</strong> ${aff("washi tape", "washi tape set")}, ${aff("pastel highlighters", "pastel highlighters")} and ${aff("sticky tabs", "page flags sticky tabs")}.`
-      ]],
-      ["img", 1, "Start simple. You can always add colour and decoration later."],
-      ["h", "4 Bullet Journal Pages to Create First"],
-      ["ul", [
-        "<strong>Index:</strong> a running list of what is on each page, so you can find things later.",
-        "<strong>Future log:</strong> a bird’s-eye view of the months ahead for dates and deadlines.",
-        "<strong>Monthly spread:</strong> a calendar page plus a short task list.",
-        "<strong>Daily log:</strong> quick notes, tasks and events, written as the day goes."
-      ]],
-      ["q", "A journal that gets used beats a journal that looks perfect."],
-      ["h", "How to Keep Your Bullet Journal Easy to Maintain"],
-      ["p", "Keep your setup time short. Two or three minutes each evening to plan the next day is more useful than an hour of decorating once a month. If you miss a few days, simply start again on a fresh page without trying to catch up. There is no wrong way to do this, and a slightly messy journal that gets used will always beat a beautiful one that sits unopened."],
-      ["p", `Ready to pick a notebook? Our comparison of the ${link("best-notebooks-for-bullet-journaling", "best notebooks for bullet journaling")} shows how three popular options differ in paper and feel.`]
-    ]
-  },
-  {
-    id: "sketchbook-paper-weight-explained",
-    seo_title: "Sketchbook Paper GSM Guide: What Weight Is Best for Drawing?",
-    seo_description: "What paper weight means for sketchbooks, how gsm and lb compare, and which weight suits pencil, pen, markers and light watercolor washes.",
-    cat: "paper",
-    tags: ["paper", "paper-weight", "sketchbook"],
-    img: 3,
-    min: 7,
-    author: "The Day Diary Editorial",
-    date: "October 20, 2026",
-    title: "Sketchbook Paper GSM Explained: Choose the Right Paper for Your Art",
-    ex: "Confused by sketchbook GSM? Learn what paper weight means and choose paper for pencils, ink, markers, and watercolor.",
-    body: [
-      ["p", "Paper weight is commonly shown as GSM (grams per square metre) or pounds (lb), and it gives you a useful clue about how substantial a sheet is. Heavier paper often handles more wet media, but the best choice depends on your tools: pencil sketches do not need the same paper as watercolor. Paper texture and coating matter, too."],
-      ["h", "Sketchbook Paper Weights: Which GSM Is Best?"],
-      ["table", [
-        ["Weight (approx.)", "Feels like", "Best for"],
-        ["Under 100 gsm", "Light, everyday paper", "Pencil, charcoal, quick pen sketches"],
-        ["100–150 gsm", "Medium, sturdier", "Fineliners: Precise Lines for Drawing and Notes, light markers, mixed practice"],
-        ["150–200 gsm", "Heavy drawing paper", "Heavier markers and light watercolor washes"],
-        ["300 gsm and up", "Thick, board-like", "Watercolor and wet techniques"]
-      ]],
-      ["img", 3, "The right paper makes the same pencil or pen feel completely different."],
-      ["h", "Paper Texture, Finish and Binding Matter Too"],
-      ["ul", [
-        "<strong>Texture (tooth):</strong> a little texture grabs graphite and charcoal; smooth paper suits fineliners and markers.",
-        "<strong>Colour:</strong> bright white feels crisp, while cream is gentler on the eyes.",
-        "<strong>Binding:</strong> spiral books lie flat, while sewn or hardbound books look neat and feel more like a keepsake."
-      ]],
-      ["h", "Choose Paper Based on Your Drawing Medium"],
-      ["p", `For graphite and charcoal, a general-purpose sketchbook is plenty. For fineliners and ink, look for smoother, medium-weight paper to reduce feathering. For alcohol markers, choose paper made for markers or place a backing sheet underneath to protect the next page. See how this plays out in our guide to the ${link("best-sketchbooks-for-beginners", "best sketchbooks for beginners")}.`],
-      ["p", "If you are unsure, test a small area on the last page of a sketchbook before committing your best drawing. A quick test with your favourite pen or marker will tell you more than any number on the label."]
-    ]
-  },
-  {
-    id: "pen-types-explained",
-    seo_title: "Gel vs Ballpoint vs Fountain Pens: Which Pen Should You Choose?",
-    seo_description: "A beginner guide to pen types: gel, ballpoint, fineliner, fountain and brush pens, what each does best and which to try first.",
-    cat: "pens",
-    tags: ["pens", "beginners", "fineliner", "gel-pens", "fountain-pens", "brush-pens"],
-    img: 2,
-    min: 6,
-    author: "The Day Diary Editorial",
-    date: "October 22, 2026",
-    title: "Gel vs Ballpoint vs Fountain Pen: Differences and Best Uses",
-    ex: "Compare gel, ballpoint, fountain, fineliner, and brush pens by writing feel, ink, and best uses before choosing one.",
-    body: [
-      ["p", "Gel, ballpoint, fountain and fineliner pens can feel very different on paper. The right choice depends on what you are writing, whether you need quick-drying ink, how much line control you want, and whether you are using the pen for notes, journaling or drawing."],
-      ["h", "Gel Pens: Smooth, Vivid Writing"],
-      ["p", `Smooth, vivid and comfortable for long writing sessions, gel pens are a favourite for journaling and colour coding. The trade-off is that they can smudge on glossy paper and may take a moment to dry, especially if you are left-handed. ${aff("Browse gel pens", "gel pens set")}.`],
-      ["h", "Fineliners"],
-      ["p", `Felt or plastic-tip pens that give a clean, consistent line. Many use pigment ink, which tends to resist water and fading better than ordinary ink, making fineliners a strong choice for sketching and outlining. ${aff("See fineliners", "fineliner pens set")}.`],
-      ["h", "Fountain Pens: Refillable and Expressive"],
-      ["p", `Refillable pens with a metal nib and a very light touch. They reward you with smooth, expressive writing, but they need ink and some basic care, and paper quality matters a lot because thin paper can feather or show through. ${aff("Browse beginner fountain pens", "fountain pen beginner")}.`],
-      ["h", "Brush Pens: Flexible Lettering Strokes"],
-      ["p", `Flexible tips that make thick and thin strokes depending on how hard you press. They are perfect for hand lettering and bold headings, though they take a little practice to control. ${aff("Check brush pens", "brush pen set")}.`],
-      ["img", 2, "Try a few types before you commit to a big set."],
-      ["h", "Which Pen Type Should You Choose?"],
-      ["ul", [
-        "Journaling and everyday notes: start with a gel pen.",
-        "Sketching and outlining: start with a pigment fineliner.",
-        "Lettering and bold titles: start with a brush pen.",
-        "A more traditional writing experience: try a beginner fountain pen."
-      ]],
-      ["p", `Want specifics? Our picks for the ${link("best-gel-pens-for-journaling", "best gel pens for journaling")} and the ${link("best-fineliners-for-sketching", "best fineliners for sketching")} are a good place to start.`]
-    ]
-  },
-  {
-    id: "journaling-supplies-on-a-budget",
-    seo_title: "Cheap Journaling Supplies: What to Buy and What to Skip",
-    seo_description: "A budget-friendly journaling supply list: one good notebook, a reliable pen and a few small extras that make journaling feel special without spending much.",
-    cat: "journaling",
-    tags: ["budget", "beginners", "notebooks", "gel-pens"],
-    img: 1,
-    min: 5,
-    author: "Amina R.",
-    date: "October 25, 2026",
-    title: "Affordable Journaling Supplies: A Beginner’s Shopping List",
-    ex: "Start journaling with a notebook and pen. Here are affordable supplies worth buying, optional extras, and easy ways to avoid overspending.",
-    body: [
-      ["p", "Journaling can be as simple as writing a few lines in any notebook. You do not need a matching stationery set to begin. Choose a notebook and pen that feel comfortable to use; add decorative supplies only if you genuinely enjoy them."],
-      ["h", "What Is Worth Spending On?"],
-      ["ul", [
-        `<strong>A notebook with decent paper:</strong> this is where a few extra dollars help most. ${aff("Browse affordable journals", "dotted journal notebook")}.`,
-        `<strong>One dependable pen:</strong> a smooth gel pen is hard to beat. ${aff("See popular gel pens", "Pilot G2 gel pen")}.`
-      ]],
-      ["h", "Optional Journaling Extras"],
-      ["ul", [
-        `<strong>Highlighters and pastel markers:</strong> a small set is enough. ${aff("Check pastel highlighters", "Zebra Mildliner highlighters")}.`,
-        `<strong>Washi tape:</strong> one or two rolls add colour to a page. ${aff("Browse washi tape", "washi tape set")}.`,
-        "<strong>Stickers and stamps:</strong> optional, and easy to skip."
-      ]],
-      ["img", 1, "A few simple tools are plenty."],
-      ["q", "Start with less. Add something only when you notice you are missing it."],
-      ["h", "A Simple Starter Kit"],
-      ["table", [
-        ["Item", "Why it earns its place"],
-        ["Dotted notebook", "Flexible for lists, trackers and notes"],
-        ["Gel pen", "Smooth, reliable daily writing"],
-        ["Pastel highlighter", "Quick colour coding"],
-        ["Washi tape", "Cheap way to decorate a page"]
-      ]],
-      ["p", `For notebook ideas at different price points, see the ${link("best-notebooks-for-bullet-journaling", "best notebooks for bullet journaling")}, which compares three popular options.`]
-    ]
-  },
-  {
-    id: "simple-desk-stationery-setup",
-    seo_title: "Desk Stationery Essentials: What to Keep on Your Desk",
-    seo_description: "How to build a tidy, useful desk stationery setup: the few tools to keep within reach, and the ones that only add clutter.",
-    cat: "journaling",
-    tags: ["desk", "planner", "everyday"],
-    img: 3,
-    min: 5,
-    author: "The Day Diary Editorial",
-    date: "October 28, 2026",
-    title: "Desk Stationery Essentials: 7 Useful Items for Everyday Work",
-    ex: "Keep your desk practical and clutter-free with these useful stationery essentials for planning, studying, writing, and everyday tasks.",
-    body: [
-      ["p", "A useful desk does not need a large stationery collection. Keep the items you reach for most often easy to find—your notebook, everyday pens, reminders and a place to store small supplies. A simple setup makes it easier to start studying, planning or writing without searching for things."],
-      ["h", "7 Desk Stationery Essentials to Keep Nearby"],
-      ["ul", [
-        `<strong>A daily notebook or planner:</strong> one place for tasks and notes. ${aff("Browse planners", "undated daily planner")}.`,
-        `<strong>Two or three go-to pens:</strong> a gel pen, a fineliner and a highlighter cover most needs. ${aff("See pen sets", "pen set gel fineliner")}.`,
-        `<strong>Sticky notes or page flags:</strong> for quick reminders. ${aff("Check sticky notes", "pastel sticky notes")}.`,
-        `<strong>A pen cup or tray:</strong> keeps everything visible and tidy. ${aff("Browse desk organizers", "desk pen organizer")}.`
-      ]],
-      ["img", 3, "Keep only what you reach for every week."],
-      ["h", "What to Store Away to Reduce Clutter"],
-      ["p", "Specialty tools such as spare ink, extra tape and rarely used markers can live in a drawer or box. Bringing them onto the desk only when you need them keeps the space calm and your attention on the page."],
-      ["h", "A Quick Desk Reset"],
-      ["ul", [
-        "Return pens to the cup at the end of the day.",
-        "Clear sticky notes you have already acted on.",
-        "Open tomorrow’s page so it is ready when you sit down."
-      ]],
-      ["p", `New to journaling? Start with our guide on ${link("how-to-start-a-bullet-journal", "how to start a bullet journal")}, which walks through the first pages to set up.`]
-    ]
-  },
-  {
-    id: "best-drawing-pencils-for-beginners",
-    cat: "sketching", tags: ["products", "pencils", "beginners"], img: 0, min: 6,
-    author: "The Day Diary Editorial", date: "November 2, 2026",
-    title: "Best Drawing Pencils for Beginners in 2026: Staedtler, Faber-Castell & Derwent Compared",
-    ex: "Looking for the best drawing pencils for beginners? We compare Staedtler Mars Lumograph, Faber-Castell 9000 and Derwent Graphic.",
-    seo_title: "Best Drawing Pencils for Beginners: 3 Popular Options",
-    seo_description: "The best drawing pencils for beginners in 2026. Compare Staedtler Mars Lumograph, Faber-Castell 9000 and Derwent Graphic, with who each one suits.",
-    body: guide({
-      intro: "The best drawing pencils for beginners cover a clear range from light to dark, hold a point well and do not cost much. We looked at three widely loved graphite lines and explain who each suits, so you can start sketching with confidence.",
-      quick: [["Best all-rounder", "Staedtler Mars Lumograph"], ["Best classic feel", "Faber-Castell 9000 Graphite Pencils"], ["Best for sketching variety", "Derwent Graphic Pencils"]],
-      img: 0, caption: "A handful of grades is all you need to learn light, medium and dark.",
-      items: [
-        { name: "Staedtler Mars Lumograph", cta: "Check the current price of", text: "A long-standing favourite among students and professionals. It comes in a wide range of grades, and the leads are known for being smooth and consistent. A great first set if you want reliable results across both sketching and shading." },
-        { name: "Faber-Castell 9000 Graphite Pencils", cta: "See", text: "A classic with a comfortable, familiar feel. The 9000 line also comes in a broad range of grades and is popular for everyday drawing. A good pick if you like a traditional wooden pencil that sharpens cleanly." },
-        { name: "Derwent Graphic Pencils", cta: "Browse", text: "A set with a good spread from soft to hard grades, usually sold in a tidy tin. It suits people who want more range for shading and tone, and the tin makes it easy to carry in a bag." }
-      ],
-      tableTitle: "Drawing pencil comparison at a glance",
-      cols: ["Pencil", "Best for", "Feel", "Worth knowing"],
-      rows: [
-        ["Staedtler Mars Lumograph", "All-round beginners", "Smooth, consistent", "Wide range of grades"],
-        ["Faber-Castell 9000", "Everyday drawing", "Classic, comfortable", "Sharpens cleanly"],
-        ["Derwent Graphic", "Shading and tone", "Soft to hard spread", "Often sold in a tin"]
-      ],
-      chooseTitle: "How to choose drawing pencils",
-      choose: [
-        "Start with a small set covering roughly HB to 6B instead of a huge range.",
-        "Softer grades (B) are darker and smudge more; harder grades (H) are lighter and crisper.",
-        "Pair your pencils with a good sharpener and a kneaded eraser.",
-        "Test a pencil on your sketchbook paper if you can, since paper changes the feel."
-      ],
-      faq: [
-        ["Which grade should I use first?", "HB is a good all-purpose pencil for outlines, 2B suits softer lines and 4B to 6B is great for deep shading. Start there and add more grades as you need them."],
-        ["Do I need a sketchbook too?", `Yes, and the paper makes a real difference. Our guide to the ${link("best-sketchbooks-for-beginners", "best sketchbooks for beginners")} covers easy starter options.`]
-      ]
-    })
-  },
-  {
-    id: "best-sketchbooks-for-beginners",
-    cat: "sketching", tags: ["products", "sketchbook", "paper"], img: 3, min: 7,
-    author: "The Day Diary Editorial", date: "November 4, 2026",
-    title: "Best Sketchbooks for Beginners in 2026: Strathmore, Canson & Moleskine Compared",
-    ex: "We compare the Strathmore 400 Series, Canson XL and Moleskine Art sketchbooks and explain which suits pencil, ink and light markers.",
-    seo_title: "Best Sketchbooks for Beginners: 3 Options Compared",
-    seo_description: "The best sketchbooks for beginners in 2026. Compare Strathmore 400 Series, Canson XL and Moleskine Art, with who each one suits.",
-    body: guide({
-      intro: "A beginner sketchbook should feel inviting enough to fill, take pencil and pen well, and cost little enough that you are not afraid of making mistakes. These three popular options cover most starting needs.",
-      quick: [["Best everyday sketchbook", "Strathmore 400 Series Sketch Pad"], ["Best for mixed tools", "Canson XL Mix Media Pad"], ["Best for carrying around", "Moleskine Art Sketchbook"]],
-      img: 3, caption: "Choose a size you will actually carry with you.",
-      items: [
-        { name: "Strathmore 400 Series Sketch Pad", cta: "Check the current price of", text: "A dependable, general-purpose pad that works well with pencil, charcoal and pen. It is easy to find in several sizes, which makes it a sensible first choice if you mostly draw with dry media." },
-        { name: "Canson XL Mix Media Pad", cta: "See", text: "A heavier paper aimed at artists who like to combine pencil, ink and light washes. A good pick if you want to experiment with markers or a little watercolor without the page buckling too much." },
-        { name: "Moleskine Art Sketchbook", cta: "Browse", text: "A compact, hardbound book that slips easily into a bag. It suits quick sketches on the go and looks neat on a shelf. Check the paper description for your preferred medium before buying, since not every sketchbook suits wet techniques." }
-      ],
-      tableTitle: "Sketchbook comparison at a glance",
-      cols: ["Sketchbook", "Best for", "Format", "Worth knowing"],
-      rows: [
-        ["Strathmore 400 Series", "Pencil, charcoal, pen", "Pad", "Reliable all-rounder"],
-        ["Canson XL Mix Media", "Mixed techniques", "Pad", "Sturdier paper"],
-        ["Moleskine Art Sketchbook", "Sketching on the go", "Hardbound book", "Compact and portable"]
-      ],
-      chooseTitle: "How to choose a beginner sketchbook",
-      choose: [
-        "Match the paper to your main tool: pencil and pen need less weight than wet media.",
-        "Pick a size you will carry daily, such as A5 or similar.",
-        "Choose a binding that lies flat if you like drawing across the spread.",
-        "Do not buy an expensive book you are afraid to mark up."
-      ],
-      faq: [
-        ["Is thicker paper always better?", `Not always. Our guide to ${link("sketchbook-paper-weight-explained", "sketchbook paper weight")} explains which weight suits which tools.`],
-        ["Which pencils pair well with these?", `Our ${link("best-drawing-pencils-for-beginners", "best drawing pencils for beginners")} are an easy match for any of these.`]
-      ]
-    })
-  },
-  {
-    id: "best-fineliners-for-sketching",
-    cat: "pens", tags: ["products", "fineliner", "pens"], img: 0, min: 6,
-    author: "The Day Diary Editorial", date: "November 6, 2026",
-    title: "Best Fineliners for Sketching and Inking in 2026: Sakura, Staedtler & uni Compared",
-    ex: "The best fineliners for sketching and inking: Sakura Pigma Micron, Staedtler Pigment Liner and uni Pin compared.",
-    seo_title: "Best Fineliner Pens for Drawing and Inking",
-    seo_description: "The best fineliner pens for sketching and inking in 2026. Compare Sakura Pigma Micron, Staedtler Pigment Liner and uni Pin Fine Line.",
-    body: guide({
-      intro: "A good fineliner gives you a clean, consistent line for outlining sketches, adding detail and lettering. We compared three widely used pigment-ink options and explain who each one suits.",
-      quick: [["Best all-rounder", "Sakura Pigma Micron"], ["Best for wide size range", "Staedtler Pigment Liner"], ["Best for smooth, bold lines", "uni Pin Fine Line"]],
-      img: 2, caption: "Different tip sizes let you vary line weight in a single drawing.",
-      items: [
-        { name: "Sakura Pigma Micron", cta: "Check the current price of", text: "A popular choice among illustrators. According to the brand, the pigment ink is archival and waterproof, which makes it suitable for outlining before you add watercolor or markers. It comes in several tip sizes, so one set can cover both fine detail and bolder outlines." },
-        { name: "Staedtler Pigment Liner", cta: "See", text: "A well-loved alternative with a wide choice of tip widths. It has a sturdy metal-clad tip and works well for technical detail, notes and clean outlines." },
-        { name: "uni Pin Fine Line", cta: "Browse", text: "A smooth-flowing fineliner that many sketchers enjoy for confident, even lines. It is available in a range of sizes and often comes in multi-pen sets, which is handy for trying different widths." }
-      ],
-      tableTitle: "Fineliner comparison at a glance",
-      cols: ["Pen", "Best for", "Ink", "Worth knowing"],
-      rows: [
-        ["Sakura Pigma Micron", "Inking and illustration", "Pigment", "Popular with artists"],
-        ["Staedtler Pigment Liner", "Detail and technical lines", "Pigment", "Wide range of widths"],
-        ["uni Pin Fine Line", "Smooth, even outlines", "Pigment", "Often sold in sets"]
-      ],
-      chooseTitle: "How to choose a fineliner",
-      choose: [
-        "Look for pigment ink if you plan to add watercolor or markers over your lines.",
-        "Start with 0.1, 0.3 and 0.5 sizes for fine detail, outlines and bolder lines.",
-        "Hold the pen upright and use light pressure to protect the tip.",
-        "Let the ink dry before you erase pencil lines underneath."
-      ],
-      faq: [
-        ["Will these work in my sketchbook?", `Usually yes on smooth, medium-weight paper. See our guide to the ${link("best-sketchbooks-for-beginners", "best sketchbooks for beginners")}.`],
-        ["How do I stop the tips from fraying?", "Use gentle pressure and avoid dragging the pen sideways across rough paper. Capping the pen after each use also helps."]
-      ]
-    })
-  },
-  {
-    id: "best-notebooks-for-bullet-journaling",
-    cat: "journaling", tags: ["products", "bullet-journal", "notebooks"], img: 1, min: 7,
-    author: "The Day Diary Editorial", date: "November 8, 2026",
-    title: "Best Notebooks for Bullet Journaling in 2026: Leuchtturm1917, Moleskine & Rhodia Compared",
-    ex: "We compare Leuchtturm1917, Moleskine Classic and Rhodia Webnotebook dotted notebooks for bullet journaling.",
-    seo_title: "Best Bullet Journal Notebooks: 3 Popular Choices",
-    seo_description: "The best dotted notebooks for bullet journaling in 2026. Compare Leuchtturm1917, Moleskine Classic and Rhodia Webnotebook.",
-    body: guide({
-      intro: "The best bullet journal notebook lies flat, has paper that suits your pens and feels good enough that you want to open it every day. These three dotted notebooks are popular for good reason.",
-      quick: [["Best for beginners", "Leuchtturm1917 A5 Dotted Notebook"], ["Best classic look", "Moleskine Classic Dotted Notebook"], ["Best for smooth paper", "Rhodia Webnotebook Dot Grid"]],
-      img: 1, caption: "A dotted notebook gives structure without feeling rigid.",
-      items: [
-        { name: "Leuchtturm1917 A5 Dotted Notebook", cta: "Check the current price of", text: "A favourite among bullet journalers. It has numbered pages and an index built in, which saves you from setting those up yourself. A strong first choice if you like a ready-made structure." },
-        { name: "Moleskine Classic Dotted Notebook", cta: "See", text: "A recognisable notebook with an elastic closure and a ribbon bookmark. It is slim, portable and easy to find in shops. Test your pens first, as thicker inks can show through on some papers." },
-        { name: "Rhodia Webnotebook Dot Grid", cta: "Browse", text: "Known for very smooth paper that many people enjoy for fine pens and fountain pens. A lovely pick if the feel of writing matters most to you." }
-      ],
-      tableTitle: "Notebook comparison at a glance",
-      cols: ["Notebook", "Best for", "Feel", "Worth knowing"],
-      rows: [
-        ["Leuchtturm1917 A5", "Beginners", "Structured", "Numbered pages and index"],
-        ["Moleskine Classic", "Portability", "Classic, slim", "Elastic closure"],
-        ["Rhodia Webnotebook", "Smooth writing", "Refined", "Great for fine pens"]
-      ],
-      chooseTitle: "How to choose a bullet journal notebook",
-      choose: [
-        "Choose A5 if you want a comfortable balance of space and portability.",
-        "Test your favourite pens on a back page to check for ghosting or bleed.",
-        "Look for a notebook that lies flat when open.",
-        "An index and numbered pages save a lot of setup time."
-      ],
-      faq: [
-        ["Do I need a dotted notebook?", "Not at all, but dots give you gentle guides for lines and boxes without the busy look of a full grid, which is why most bullet journalers prefer them."],
-        ["Which pens work best?", `Smooth gel pens and fineliners are a good match. See our guide to the ${link("best-gel-pens-for-journaling", "best gel pens for journaling")}.`]
-      ]
-    })
-  },
-  {
-    id: "best-gel-pens-for-journaling",
-    cat: "pens", tags: ["products", "gel-pens", "pens"], img: 2, min: 6,
-    author: "The Day Diary Editorial", date: "November 10, 2026",
-    title: "Best Gel Pens for Journaling in 2026: Pilot G2, Zebra Sarasa & Sakura Gelly Roll",
-    ex: "The best gel pens for journaling: Pilot G2, Zebra Sarasa Clip and Sakura Gelly Roll compared for everyday writing and colour.",
-    seo_title: "Best Gel Pens for Journaling: 3 Picks Compared",
-    seo_description: "The best gel pens for journaling in 2026. Compare Pilot G2, Zebra Sarasa Clip and Sakura Gelly Roll, and see who each one suits.",
-    body: guide({
-      intro: "The best gel pen for journaling writes smoothly, dries quickly enough that you do not smudge, and stays comfortable through longer entries. These three are easy to find and enjoyable to use.",
-      quick: [["Best everyday pen", "Pilot G2 Gel Pen"], ["Best for neat, quick-dry writing", "Zebra Sarasa Clip Gel Pen"], ["Best for colour and accents", "Sakura Gelly Roll"]],
-      img: 2, caption: "A smooth pen can make you look forward to writing.",
-      items: [
-        { name: "Pilot G2 Gel Pen", cta: "Check the current price of", text: "A widely available, retractable gel pen with a comfortable grip. It is a dependable daily writer for journals, to-do lists and notes, and it comes in several tip sizes and colours." },
-        { name: "Zebra Sarasa Clip Gel Pen", cta: "See", text: "A neat, retractable pen with a handy clip. Many people enjoy it for tidy handwriting and for how comfortably it sits in the hand during longer writing sessions." },
-        { name: "Sakura Gelly Roll", cta: "Browse", text: "Famous for its fun range of colours, including pastel and metallic styles. A lovely choice for headings, doodles and decorative touches, especially on darker or coloured paper." }
-      ],
-      tableTitle: "Gel pen comparison at a glance",
-      cols: ["Pen", "Best for", "Feel", "Worth knowing"],
-      rows: [
-        ["Pilot G2", "Everyday journaling", "Smooth, reliable", "Widely available"],
-        ["Zebra Sarasa Clip", "Neat writing", "Light, comfortable", "Clip-on, retractable"],
-        ["Sakura Gelly Roll", "Colour and accents", "Bold, vibrant", "Pastel and metallic options"]
-      ],
-      chooseTitle: "How to choose a gel pen",
-      choose: [
-        "A 0.5 mm tip suits small, neat handwriting; 0.7 mm is bolder and smoother.",
-        "Test for smudging if you are left-handed or write quickly.",
-        "Choose a pen with a comfortable grip for longer entries.",
-        "Keep one pen for writing and one or two for colour accents."
-      ],
-      faq: [
-        ["Will gel ink show through the page?", "It can on thin paper. Test a line on a back page of your notebook before you start writing."],
-        ["Where should I write them?", `They work best on smooth, fairly sturdy paper. See the ${link("best-notebooks-for-bullet-journaling", "best notebooks for bullet journaling")}.`]
-      ]
-    })
-  },
-  {
-    id: "best-alcohol-markers-for-beginners",
-    cat: "sketching", tags: ["products", "markers", "beginners"], img: 0, min: 7,
-    author: "The Day Diary Editorial", date: "November 12, 2026",
-    title: "Best Alcohol Markers for Beginners in 2026: Ohuhu, Prismacolor & Copic",
-    ex: "Alcohol markers can transform a sketch. We compare Ohuhu Honolulu, Prismacolor Premier and Copic Sketch for beginners.",
-    seo_title: "Best Alcohol Markers for Beginners: 3 Sets Compared",
-    seo_description: "The best alcohol markers for beginners in 2026. Compare Ohuhu Honolulu, Prismacolor Premier and Copic Sketch, with who each suits.",
-    body: guide({
-      intro: "Alcohol markers blend smoothly and give sketches a bright, polished finish. They range from budget-friendly sets to premium refillable pens, so here is how three popular options compare for someone just starting out.",
-      quick: [["Best budget set", "Ohuhu Honolulu Alcohol Markers"], ["Best mid-range classic", "Prismacolor Premier Double-Ended Art Markers"], ["Best long-term investment", "Copic Sketch Markers"]],
-      img: 2, caption: "Marker colours look best when they are blended and layered gently.",
-      items: [
-        { name: "Ohuhu Honolulu Alcohol Markers", cta: "Check the current price of", text: "A budget-friendly option often sold in large colour sets. A sensible way to try alcohol markers without a big investment, with a brush tip on one end and a chisel tip on the other." },
-        { name: "Prismacolor Premier Double-Ended Art Markers", cta: "See", text: "A well-known option with two tips per marker and a wide colour range. A good middle ground if you want a recognised brand without going premium." },
-        { name: "Copic Sketch Markers", cta: "Browse", text: "A premium, refillable marker with a flexible brush tip and a huge colour range. It costs more up front, but the refillable design suits long-term use if you fall in love with markers." }
-      ],
-      tableTitle: "Alcohol marker comparison at a glance",
-      cols: ["Marker", "Best for", "Price level", "Worth knowing"],
-      rows: [
-        ["Ohuhu Honolulu", "Trying markers on a budget", "Lower", "Big colour sets"],
-        ["Prismacolor Premier", "Mid-range brand", "Medium", "Double-ended"],
-        ["Copic Sketch", "Long-term use", "Premium", "Refillable"]
-      ],
-      chooseTitle: "How to choose and use alcohol markers",
-      choose: [
-        "Use marker-friendly paper, or slide a backing sheet under your page to catch bleed-through.",
-        "Start with a small set and learn to blend two or three tones.",
-        "Layer light colours first and darken gradually.",
-        "Store markers flat or horizontally and cap them firmly."
-      ],
-      faq: [
-        ["Will they bleed through my sketchbook?", `Often yes on thin paper. Our guide to ${link("sketchbook-paper-weight-explained", "sketchbook paper weight")} explains what to look for.`],
-        ["What should I outline with?", `A pigment fineliner usually holds up well under marker, but test it first. See the ${link("best-fineliners-for-sketching", "best fineliners for sketching")}.`]
-      ]
-    })
-  },
-  {
-    id: "best-fountain-pens-for-beginners",
-    cat: "pens", tags: ["products", "fountain-pens", "pens"], img: 2, min: 7,
-    author: "The Day Diary Editorial", date: "November 14, 2026",
-    title: "Best Fountain Pens for Beginners in 2026: Lamy Safari, Pilot Metropolitan & TWSBI Eco",
-    ex: "Curious about fountain pens? We compare the Lamy Safari, Pilot Metropolitan and TWSBI Eco for easy first-time use.",
-    seo_title: "Best Beginner Fountain Pens: 3 Starter Options",
-    seo_description: "The best fountain pens for beginners in 2026. Compare Lamy Safari, Pilot Metropolitan and TWSBI Eco, with who each one suits.",
-    body: guide({
-      intro: "A first fountain pen should be easy to use, durable and reasonably priced. These three are popular starter pens that make the switch from ballpoint or gel feel simple.",
-      quick: [["Best all-rounder", "Lamy Safari Fountain Pen"], ["Best slim, classic pen", "Pilot Metropolitan Fountain Pen"], ["Best for large ink capacity", "TWSBI Eco Fountain Pen"]],
-      img: 2, caption: "A fountain pen asks for a light touch and rewards it with smooth lines.",
-      items: [
-        { name: "Lamy Safari Fountain Pen", cta: "Check the current price of", text: "A sturdy plastic pen with a distinctive triangular grip that guides your fingers into a comfortable position. It is a common first fountain pen and comes in many colours." },
-        { name: "Pilot Metropolitan Fountain Pen", cta: "See", text: "A slim metal-bodied pen with a classic look. It is a popular, reasonably priced and smooth-writing option, and a nice choice if you prefer a slimmer pen in the hand." },
-        { name: "TWSBI Eco Fountain Pen", cta: "Browse", text: "A transparent pen with a built-in ink reservoir, so you can see how much ink is left. A good pick if you plan to write a lot and want a larger ink capacity." }
-      ],
-      tableTitle: "Fountain pen comparison at a glance",
-      cols: ["Pen", "Best for", "Body", "Worth knowing"],
-      rows: [
-        ["Lamy Safari", "Easy first pen", "Plastic", "Triangular grip"],
-        ["Pilot Metropolitan", "Slim and classic feel", "Metal", "Smooth everyday writer"],
-        ["TWSBI Eco", "Heavy writers", "Clear plastic", "Large ink capacity"]
-      ],
-      chooseTitle: "Getting started with a fountain pen",
-      choose: [
-        "Hold the pen lightly and let the nib do the work.",
-        "Use smoother, ink-friendly paper to reduce feathering and bleed.",
-        "Start with a fine or medium nib depending on your handwriting.",
-        "Store the pen with the cap on and flush it with water before changing inks."
-      ],
-      faq: [
-        ["Do fountain pens work in any notebook?", `Not always, and smoother paper helps a lot. See our ${link("best-notebooks-for-bullet-journaling", "notebook guide")} for paper that handles fine pens well.`],
-        ["Are they hard to maintain?", `Not really. Capping the pen and flushing it when you change inks is usually enough. Our overview of ${link("pen-types-explained", "pen types")} compares them with other options.`]
-      ]
-    })
-  }
+// Long-form buying-guide builder (unique content per article, no filler)
+const pro = (g) => [
+  ["p", g.intro[0]],
+  ["p", g.intro[1]],
+  ["h", "Key Takeaways"],
+  ["ul", g.take],
+  ["h", "Quick Picks: Our Top Choices at a Glance"],
+  ["ul", g.quick.map(([l, n]) => `<strong>${l}:</strong> ${aff(n, n)}`)],
+  ["img", g.img, g.caption],
+  ["h", `How We Chose These ${g.noun}`],
+  ["p", g.how],
+  ...g.items.flatMap((it, i) => [
+    ["h", `${i + 1}. ${it.name}`],
+    ["p", `${it.a} ${aff(`${it.cta} ${it.name}`, it.name)}.`],
+    ["p", it.b],
+    ["ul", [`<strong>Pros:</strong> ${it.pro}`, `<strong>Cons:</strong> ${it.con}`]]
+  ]),
+  ["h", g.tableTitle],
+  ["table", [g.cols, ...g.rows]],
+  ...g.sections.flatMap(([h, ...ps]) => [["h", h], ...ps.map((p) => ["p", p])]),
+  ["h", "Frequently Asked Questions"],
+  ...g.faq.map(([q, a]) => ["p", `<strong>${q}</strong> ${a}`]),
+  ["h", "Final Verdict"],
+  ["p", g.verdict],
+  ["hr"],
+  ["p", "<em>Disclosure: some links on this page are affiliate links, so we may earn a small commission if you buy through them, at no extra cost to you. Prices, availability and product versions change, so always check the current listing before you order.</em>"]
 ];
 
-// Additional editorial sections to make the informational articles genuinely more useful and comprehensive.
-const ARTICLE_EXPANSIONS = {
-  "beginner-sketching-starter-kit": [
-    ["h", "How to Use Each Drawing Supply"],
-    ["p", "Begin with the HB pencil for outlines and simple shapes. Move to a softer 2B or 4B pencil when you want darker shadows, and build tone gradually instead of pressing hard immediately. Keep the sharpener nearby so you can switch between a fine point for details and a slightly rounded point for softer shading. A kneaded eraser can lift graphite in small areas, while a precision eraser is helpful when you need a cleaner edge."],
-    ["h", "A Beginner-Friendly Sketching Routine"],
-    ["p", "Choose one everyday object and spend a few minutes looking at its overall shape before drawing details. Lightly mark the height and width, compare the angles, and then add the larger forms. Finish by identifying one light source and shading only the areas that would naturally be darker. This simple order helps you focus on observation instead of trying to make the first line perfect."],
-    ["h", "How to Build Your Art Kit Over Time"],
-    ["p", "After you have used the basic kit for a while, add supplies based on a specific interest. If you enjoy clean outlines, try a fineliner. If you like soft tonal drawings, explore charcoal or blending tools. If you want colour, experiment with a small coloured-pencil set before committing to a large collection. Buying one new tool at a time also makes it easier to understand what it contributes to your work."]
-  ],
-  "how-to-start-a-bullet-journal": [
-    ["h", "Bullet Journal Symbols: Keep Them Simple"],
-    ["p", "You can create a small key that makes your notes easy to scan: a dot for a task, a dash for a note, and a circle for an event. Use a star for an important item only when it genuinely needs attention. The purpose of symbols is to make writing faster, not to create another complicated system to remember. Change your key whenever a symbol stops being useful."],
-    ["h", "A Simple Monthly Review"],
-    ["p", "At the end of the month, look over unfinished tasks and decide whether they still matter. Move important tasks forward, remove things that no longer need doing, and note any dates that belong in the next month. A short review keeps the notebook from becoming a pile of old lists. You can also write a few lines about what worked and what you want to make easier next month."],
-    ["h", "Bullet Journaling Without Decoration"],
-    ["p", "You do not need artistic lettering, stickers, elaborate layouts, or a colour-coded system to bullet journal. A plain page with a date, a short list, and a few notes is a complete spread. Decoration can be enjoyable when you have time, but it should not become a reason to avoid writing or planning. Start with function, then personalize the notebook naturally."]
-  ],
-  "sketchbook-paper-weight-explained": [
-    ["h", "Why GSM Does Not Tell the Whole Story"],
-    ["p", "GSM measures paper mass per square metre, but two sheets with the same GSM can feel and perform differently. One may be smoother, more absorbent, more textured, or more tightly pressed. A marker-friendly sheet may have a coating that changes how ink sits on the surface, while watercolor paper is designed to tolerate water. Always consider the paper's intended medium as well as the number on the label."],
-    ["h", "How to Check a Sketchbook Before Using It"],
-    ["p", "Test a small sample near the back of the book. Make a light pencil sketch, a darker shaded patch, a fineliner stroke, and—if you use markers—a small colour swatch. Check whether the page buckles, whether ink spreads, whether the reverse side shows marks, and whether the surface erases cleanly. Testing helps you learn the paper's limits without risking a finished drawing."],
-    ["h", "Choose Paper for the Medium You Use Most"],
-    ["p", "If pencil is your main medium, prioritize a pleasant texture and easy erasing. For fine ink work, smoother paper can make tiny details cleaner. For alcohol markers, use marker paper or a suitable thick sheet with a protective backing because bleed-through is common. For watercolor, choose paper specifically made for water-based painting; ordinary sketchbook paper can warp when it becomes wet. If you mix media, look for a paper description that clearly mentions the techniques you plan to combine."]
-  ],
-  "pen-types-explained": [
-    ["h", "How the Three Pen Types Feel on Paper"],
-    ["p", "Gel pens tend to feel smooth and produce vivid lines, making them popular for notes and colourful journaling. Ballpoint pens usually use a thicker, oil-based ink and can be practical for everyday writing because they are often quick to dry and work on many kinds of paper. Fountain pens use a nib and liquid ink; they can feel very smooth with a light touch, but paper and ink choice have a bigger effect on the result. These are general tendencies, not guarantees—individual models vary."],
-    ["h", "Which Pen Is Best for School, Journaling, or Drawing?"],
-    ["p", "For everyday notes, choose a pen that starts reliably and does not make your hand uncomfortable. For journaling, look for a line width and ink colour that you enjoy, and test for smudging on your notebook. For drawing, a fineliner or fountain pen may give you more control over line variation, while a ballpoint can be useful for light sketching. Your own paper and writing style matter as much as the pen category."],
-    ["h", "Try a Pen Before Choosing a Favourite"],
-    ["p", "Write a short paragraph, draw a few curves, and make quick marks with each pen. Notice whether the ink skips, whether the tip feels scratchy, how quickly the line dries, and whether the grip feels comfortable. If you write left-handed, check drying time and page smudging especially carefully. A small test is more useful than choosing only by appearance."]
-  ],
-  "journaling-supplies-on-a-budget": [
-    ["h", "A Budget Journaling Kit That Covers the Basics"],
-    ["p", "A notebook, one dependable pen, and a pencil are enough to begin. If you enjoy planning, add a ruler or a single highlighter. If you like decorating, choose a small pack of stickers or washi tape that you will actually use rather than buying many themed sets at once. The aim is to make journaling easy to start and easy to continue."],
-    ["h", "Where It Is Worth Spending a Little More"],
-    ["p", "Comfort and paper quality can make a noticeable difference when you use a notebook every day. If a pen is uncomfortable or a notebook's pages frustrate you, a modest upgrade may be worthwhile. For decorative supplies, inexpensive options are often perfectly fine; you do not need premium materials to make a page personal. Think about how frequently you use each item when deciding what deserves your budget."],
-    ["h", "Avoid Buying Supplies You Will Not Use"],
-    ["p", "Before buying a new item, imagine a specific page or task where you would use it. If you cannot think of one, save it for later. Start with a small collection, notice what you reach for repeatedly, and make a short wishlist for your next purchase. This helps prevent duplicate supplies and keeps the hobby manageable."]
-  ],
-  "simple-desk-stationery-setup": [
-    ["h", "Arrange Your Desk for the Way You Work"],
-    ["p", "Keep the supplies you use every day within easy reach, and store occasional items a little farther away. A pen cup, a small tray, and a notebook can make the main work area feel organized without taking up much room. If your desk is small, use a compact pouch or vertical organizer and return items to it after each session. The best setup is one that is easy to reset."],
-    ["h", "Keep a Small Everyday Stationery Set"],
-    ["p", "A practical daily set might include two writing pens, a pencil, an eraser, a highlighter, sticky notes, and a ruler. Add scissors, tape, or clips only if your work regularly needs them. Keeping fewer items on the surface makes it easier to find what you need and gives you more room for writing, drawing, or a laptop."],
-    ["h", "A Five-Minute Desk Reset"],
-    ["p", "At the end of a study or work session, put loose pens back in their holder, collect paper scraps, return the notebook to its place, and leave the next task visible. This quick reset can make starting again feel less overwhelming. You do not need to reorganize the whole desk every day; a small repeatable routine is enough."]
-  ]
-};
+const AUTHOR = "The Day Diary Editorial";
 
-for (const article of DEFAULT_ARTICLES) {
-  const extra = ARTICLE_EXPANSIONS[article.id];
-  if (extra && Array.isArray(article.body)) article.body = [...article.body, ...extra];
+const DEFAULT_ARTICLES = [
+/* ===================== 1. FOUNTAIN PENS UNDER $25 ===================== */
+{
+  id: "best-fountain-pens-under-25",
+  cat: "pens", tags: ["products", "fountain-pens", "pens", "beginners"], img: 2, min: 11,
+  author: AUTHOR, date: "November 28, 2026",
+  title: "Best Fountain Pens Under $25 in 2026: 5 Smooth Writers That Cost Less Than Lunch",
+  ex: "You do not need to spend a fortune to enjoy fountain pen ink. We compare five budget fountain pens under $25, from the $5 Platinum Preppy to the Pilot Metropolitan.",
+  seo_title: "Best Fountain Pens Under $25 (2026): 5 Tested Picks",
+  seo_description: "The best fountain pens under $25 in 2026. Compare Pilot Metropolitan, Platinum Preppy, Pilot Kakuno, Lamy Safari and Pilot Varsity, with pros, cons and buying tips.",
+  body: pro({
+    intro: [
+      "A fountain pen can feel like a luxury hobby, but the entry price is far lower than most people expect. For the cost of a sandwich you can own a pen that glides across the page with almost no pressure, lets you choose from thousands of ink colours, and is refillable for years. Some of the best-loved starter pens in the world cost between $5 and $25.",
+      "This guide covers the best fountain pens under $25 for students, journalers, sketchers and anyone curious about trying one. We explain how each pen feels in the hand, who it suits, what to watch out for, and how to avoid the most common beginner frustrations such as skipping, scratchiness and leaking."
+    ],
+    take: [
+      "The Pilot Metropolitan is the best all-round pick for most people: metal body, reliable nib and a price that stays under $25 at most retailers.",
+      "The Platinum Preppy is the cheapest way to try a fountain pen and is surprisingly good, but it is a lightweight plastic pen.",
+      "The Pilot Kakuno is the easiest pen for children, left-handers and anyone who wants a comfortable, guided grip.",
+      "The Lamy Safari is often a few dollars above $25, so treat it as a stretch pick and watch for sales.",
+      "Paper matters as much as the pen. Smooth, ink-friendly paper prevents feathering and bleed-through."
+    ],
+    quick: [["Best overall", "Pilot Metropolitan Fountain Pen"], ["Cheapest way to start", "Platinum Preppy Fountain Pen"], ["Best for kids and comfort", "Pilot Kakuno Fountain Pen"], ["Best disposable-style pen", "Pilot Varsity Fountain Pen"], ["Best stretch pick", "Lamy Safari Fountain Pen"]],
+    img: 2, caption: "A good budget fountain pen needs a light touch, decent paper and a little patience.",
+    noun: "Budget Fountain Pens",
+    how: "We looked for pens that write reliably out of the box, come with a converter or cartridge system that is easy to refill, and feel comfortable for a full page of writing. We also considered how widely available each pen is, whether spare nibs and cartridges are easy to find, and how forgiving the pen is for people who are new to fountain pens. Street prices move around, so we also flagged any pen that sits close to the $25 limit.",
+    items: [
+      { name: "Pilot Metropolitan Fountain Pen", cta: "Check the current price of",
+        a: "The Pilot Metropolitan is the pen most fountain pen communities recommend first, and for good reason. It has a slim metal barrel that feels more expensive than it is, a steel nib that is available in fine and medium widths, and a dependable feed that rarely skips. It ships with a cartridge and a squeeze converter, so you can try bottled ink right away.",
+        b: "The pen is lightweight but well balanced, which makes it comfortable for long notes or journaling sessions. The nib has a little feedback, which many writers like because it gives a sense of control. Choose a fine nib for small handwriting and planners, or a medium nib for a smoother, wetter line in a journal.",
+        pro: "Metal body, reliable nib, converter included, many colour and pattern options.", con: "The slim grip can feel thin if you prefer chunky pens. Fine nibs may feel scratchy on rough paper." },
+      { name: "Platinum Preppy Fountain Pen", cta: "See",
+        a: "At roughly the price of a coffee, the Platinum Preppy is the lowest-risk way to find out whether you enjoy fountain pens. It is a clear plastic pen with a cap that is designed to seal tightly, which helps keep the ink from drying out between uses. It is available in extra fine, fine and medium sizes, and it accepts cartridges and, with a separate converter, bottled ink.",
+        b: "Because it is so inexpensive, the Preppy is also useful as a dedicated pen for testing new ink colours or for carrying in a bag where a nicer pen might get damaged. It can be refilled with an inexpensive converter, but many people simply enjoy it as a cartridge pen. The extra fine nib is a good choice for detailed writing and sketch annotations.",
+        pro: "Extremely cheap, dependable, good cap seal, great for testing inks.", con: "Light plastic feel, not as durable as metal pens." },
+      { name: "Pilot Kakuno Fountain Pen", cta: "Browse",
+        a: "The Pilot Kakuno was designed for younger writers, but it suits any beginner who wants an easy, comfortable pen. The grip section has a small triangular shape that encourages a relaxed hold, and the nib is available in fine and medium. It also has a friendly design with a playful face on the clip, which makes it easy to spot in a pencil case.",
+        b: "The nib is smooth and forgiving, and the pen tends to start reliably even after being left for a few days. It uses Pilot cartridges, and a converter can be added if you want to use bottled ink. For students switching from ballpoint or gel pens, the Kakuno is one of the least intimidating ways to start.",
+        pro: "Comfortable guided grip, forgiving nib, good for left-handers and kids.", con: "Plastic body, and the playful design is not for everyone." },
+      { name: "Pilot Varsity Fountain Pen", cta: "Look at",
+        a: "The Pilot Varsity is a disposable fountain pen: you use it until the ink runs out and then replace it. It writes with a fine to medium line and is a convenient way to try fountain pen writing without buying cartridges or a converter.",
+        b: "It is not the most environmentally friendly choice, and it is not refillable, so it is best treated as a trial pen or a spare for a desk drawer. If you like how it writes, move up to a refillable pen such as the Metropolitan or Kakuno and keep the Varsity for travel.",
+        pro: "Zero setup, widely available, light and portable.", con: "Disposable, limited colour choices, produces more waste." },
+      { name: "Lamy Safari Fountain Pen", cta: "Check the price of",
+        a: "The Lamy Safari is one of the most recognisable fountain pens in the world. It has a sturdy plastic body, a triangular grip section and an easy-to-swap steel nib. Retail prices can sit a few dollars above $25, so it is worth watching for discounts, but it is common enough to find on sale.",
+        b: "The triangular grip guides your fingers into a good position, which many beginners find helpful, while other people find it restrictive. The nib is available in several widths, including extra fine and broad, and nibs can be replaced individually. Lamy cartridges are easy to find, and a converter can be added.",
+        pro: "Durable, swappable nibs, available in many colours.", con: "Grip is not for everyone, and the price is often just above $25." }
+    ],
+    tableTitle: "Budget fountain pens compared",
+    cols: ["Pen", "Body", "Nib sizes", "Best for", "Refill options"],
+    rows: [
+      ["Pilot Metropolitan", "Metal", "F, M", "All-round daily use", "Cartridge or converter"],
+      ["Platinum Preppy", "Plastic", "EF, F, M", "Cheap trial and testing inks", "Cartridge or separate converter"],
+      ["Pilot Kakuno", "Plastic", "F, M", "Kids and comfort", "Cartridge or converter"],
+      ["Pilot Varsity", "Plastic", "F-M", "Disposable trial", "None (disposable)"],
+      ["Lamy Safari", "Plastic", "EF to B", "Style and durability", "Cartridge or converter"]
+    ],
+    sections: [
+      ["How to Use a Fountain Pen Without Frustration",
+        "Hold the pen with a relaxed grip and let the weight of the pen do the work. Fountain pens write with very little pressure, and pressing too hard is the most common reason beginners find them scratchy. Keep the nib at roughly a forty-five degree angle to the page, with the tines of the nib facing straight down.",
+        "If the pen skips when you first start, gently draw a small figure eight to bring the ink to the tip. If it keeps skipping, check that the nib and feed are seated correctly and that the converter or cartridge is fully pushed in. A quick rinse with lukewarm water often clears a dry or stubborn new pen."],
+      ["Which Paper Works Best With Budget Fountain Pens?",
+        "Fountain pen ink behaves very differently on different paper. Standard notebook paper can feather, which means the ink spreads into tiny hairs around each letter, or bleed through to the other side of the page. Smoother, coated and fountain-pen-friendly papers help the ink sit on the page and dry cleanly. Read our guide to the " + link("best-paper-for-fountain-pens", "best paper for fountain pens") + " before you commit to a notebook, and pair your pen with one of the " + link("best-journals-for-daily-writing", "best journals for daily writing") + ".",
+        "If you are not sure, test a small corner of a page first. Write a few lines, draw a short swatch, and leave it to dry. Then check the back of the page for show-through."],
+      ["Cartridges vs Converters: Which Should You Use?",
+        "Cartridges are the simplest option because they are sealed, clean and easy to swap. Converters let you fill from a bottle, which opens up a huge choice of colours and is cheaper per millilitre of ink. For most beginners, start with cartridges, then add a converter when you want to experiment with bottled inks.",
+        "When you move to bottled ink, choose ink that is designed for fountain pens and avoid india ink, drawing ink or waterproof pigment inks, which can clog the feed. Flush the pen with water whenever you switch colours."],
+      ["Common Beginner Mistakes to Avoid",
+        "The biggest mistakes are pressing too hard, using very absorbent paper, leaving the cap off for long periods and mixing inks without flushing the pen. Another mistake is buying a very broad nib for small handwriting, which can make text look blotchy. Start with a fine or medium nib and adjust later.",
+        "If you plan to use your pen for notes in class or meetings, test how fast your ink dries. Left-handed writers often prefer fast-drying inks and pens that deposit less ink, such as the Pilot Kakuno or a fine Metropolitan."]
+    ],
+    faq: [
+      ["Can you really get a good fountain pen for under $25?", "Yes. Pens such as the Pilot Metropolitan and Platinum Preppy are well made, reliable and used by experienced pen fans as everyday writers."],
+      ["Is a fountain pen better than a gel pen?", "It depends on what you value. Fountain pens give you a smoother, lighter writing feel, line variation and a huge ink palette. Gel pens are lower maintenance. Our " + link("best-gel-pens-for-students", "best gel pens for students") + " guide covers the easy-care side."],
+      ["Do fountain pens leak on planes?", "Changing air pressure can push ink out of a pen. Fill the pen almost full or almost empty and keep it nib-up for flights to reduce the chance of leaks."],
+      ["Which nib size should a beginner choose?", "A fine nib suits small handwriting and planners. A medium nib feels smoother and shows off ink colour in larger journals."]
+    ],
+    verdict: "For most people, the Pilot Metropolitan is the best fountain pen under $25: it is durable, reliable and refillable. If you simply want to try the hobby for as little as possible, buy a Platinum Preppy. If you want a comfortable, forgiving pen for a student, choose the Pilot Kakuno. Whichever pen you pick, pair it with good paper and a light touch and you will quickly see why fountain pens have such devoted fans."
+  })
+},
+
+/* ===================== 2. JOURNALS FOR DAILY WRITING ===================== */
+{
+  id: "best-journals-for-daily-writing",
+  cat: "journaling", tags: ["products", "journals", "notebooks", "journaling", "paper"], img: 1, min: 11,
+  author: AUTHOR, date: "November 27, 2026",
+  title: "Best Journals for Daily Writing in 2026: 5 Notebooks Worth Filling",
+  ex: "The right journal makes daily writing feel inviting. We compare Leuchtturm1917, Moleskine, Rhodia, Clairefontaine and a budget pick on paper, binding and durability.",
+  seo_title: "Best Journals for Daily Writing (2026): 5 Top Picks",
+  seo_description: "The best journals for daily writing in 2026. We compare Leuchtturm1917, Rhodia, Moleskine, Clairefontaine and Paperage on paper quality, binding and price.",
+  body: pro({
+    intro: [
+      "A daily writing habit is easier to keep when the notebook in front of you is a pleasure to use. The paper should feel good under your pen, the binding should stay open without a fight, and the size should be small enough to carry but large enough to write in comfortably. Choose well and your journal becomes something you look forward to opening.",
+      "Below are five journals that work well for daily writing, from classic hardcover notebooks to budget-friendly options. For each one we explain the paper, the layout, the binding and the type of writer it suits, so you can pick the right journal without buying several to find out."
+    ],
+    take: [
+      "Leuchtturm1917 is the best all-round journal for most people, thanks to numbered pages, an index and a sturdy binding.",
+      "Rhodia Webnotebook has some of the smoothest paper in this price range, especially if you use fountain pens or gel pens.",
+      "Moleskine Classic is iconic and portable, but the thinner paper can show ghosting with wet inks.",
+      "Paperage is a good budget choice for gel pens and ballpoints.",
+      "A dot grid layout is the most flexible option for writing, lists and quick sketches."
+    ],
+    quick: [["Best overall", "Leuchtturm1917 Hardcover Notebook A5 Dotted"], ["Best paper feel", "Rhodia Webnotebook A5"], ["Best classic", "Moleskine Classic Notebook Large"], ["Best French-style paper", "Clairefontaine Basics Notebook"], ["Best budget pick", "Paperage Lined Journal Notebook"]],
+    img: 1, caption: "A journal you enjoy opening is a journal you will actually write in.",
+    noun: "Journals for Daily Writing",
+    how: "We prioritised paper quality, how well each notebook handles different pens, how comfortably it lies open, and how durable it is when carried in a bag. We also looked at whether each journal offers practical extras such as page numbers, an index, a ribbon bookmark or a back pocket, because small features make a big difference when you write every day.",
+    items: [
+      { name: "Leuchtturm1917 Hardcover Notebook A5", cta: "Check the current price of",
+        a: "The Leuchtturm1917 is a favourite among journalers and planners. It has a hardcover, a ribbon bookmark, an elastic closure, numbered pages, a table of contents and a pocket in the back. The A5 size is large enough for a full page of writing but still fits in most bags.",
+        b: "The paper is smooth with a pleasant amount of tooth. Most gel pens, ballpoints and fineliners work well, and lighter fountain pens usually behave nicely. Very wet inks and heavy markers may show through, so test a small area first. It is available in lined, dotted, grid and blank layouts.",
+        pro: "Numbered pages, index, bookmark, pen-friendly paper, many colours.", con: "Wet inks and markers can show through. Priced higher than basic notebooks." },
+      { name: "Rhodia Webnotebook A5", cta: "See",
+        a: "The Rhodia Webnotebook has a long reputation among pen lovers for its very smooth ivory paper. The pages are thick and coated, which helps fountain pen ink and gel ink sit cleanly on the surface.",
+        b: "The sewn binding keeps the book open comfortably, and the soft touch cover feels good in the hand. It includes a ribbon, a pocket and an elastic band. The smooth paper may feel almost slippery with pencil, so this is a better choice for ink writers than for sketchers.",
+        pro: "Superb paper for ink, durable binding, elegant design.", con: "Smooth paper does not suit everyone. Page count is modest." },
+      { name: "Moleskine Classic Notebook Large", cta: "Browse",
+        a: "Moleskine is the best-known notebook brand in the world, and the Classic is the one most people picture. It is slim, tough and easy to carry, with rounded corners, an elastic band and a pocket for loose notes.",
+        b: "The paper is thinner than some alternatives, so fountain pens and markers may ghost or show through. Gel pens, ballpoints and pencils work well. If you mostly write quick daily entries with a gel pen, it remains a practical and attractive choice.",
+        pro: "Compact, durable, widely available, classic look.", con: "Thinner paper, ghosting with wet inks." },
+      { name: "Clairefontaine Basics Notebook", cta: "Look at",
+        a: "Clairefontaine is known for its smooth, fountain-pen-friendly paper, and the Basics notebook is an affordable way to try it. It has a sturdy cover and a stitched or stapled binding depending on the version.",
+        b: "The paper is heavier than ordinary school notebooks and handles most inks well. It is a particularly nice choice for long handwritten entries, morning pages and gratitude lists. It lacks the extras of a Leuchtturm, such as an index, but the writing surface is excellent.",
+        pro: "Excellent paper at a reasonable price, great for ink.", con: "Fewer organisational features. Cover design is simple." },
+      { name: "Paperage Lined Journal Notebook", cta: "Check",
+        a: "Paperage offers a hardcover lined journal with a similar look and layout to more expensive notebooks. It is a good option if you want a larger notebook at a lower price.",
+        b: "The paper works well with ballpoint and gel pens, though very wet ink may show through. It makes a sensible starter journal while you work out how much you will use it, and a good choice if you plan to fill several notebooks a year.",
+        pro: "Low price, hardcover, good for gel pens.", con: "Paper is less refined, and ink may show through." }
+    ],
+    tableTitle: "Daily writing journals compared",
+    cols: ["Journal", "Layout options", "Best with", "Standout feature"],
+    rows: [
+      ["Leuchtturm1917 A5", "Lined, dot, grid, blank", "Gel, fineliner, light fountain", "Numbered pages and index"],
+      ["Rhodia Webnotebook", "Lined, dot, grid, blank", "Fountain pens, gel pens", "Very smooth paper"],
+      ["Moleskine Classic", "Lined, dot, grid, blank", "Gel pens, pencils", "Portable and iconic"],
+      ["Clairefontaine Basics", "Lined, grid, blank", "Fountain and gel pens", "Great paper per dollar"],
+      ["Paperage Lined", "Lined, dot", "Gel pens, ballpoints", "Budget price"]
+    ],
+    sections: [
+      ["How to Choose a Journal You Will Actually Use",
+        "Start by considering where you write. A desk journal can be larger and heavier, while a journal you carry in a bag should be slimmer and sturdy. Next, think about your pens. If you love fountain pens, prioritise smooth coated paper. If you use gel pens or ballpoints, most quality notebooks will work.",
+        "Finally, choose a layout you find inviting. Lined pages feel familiar and encourage longer paragraphs. Dot grid pages are flexible for lists, habit trackers and small sketches. Blank pages offer freedom but can feel intimidating on a low-energy day."],
+      ["Paper Weight and Ghosting Explained",
+        "Paper weight is measured in grams per square metre, or gsm. Heavier paper is generally less likely to show through, but gsm is not the whole story. Coating, texture and finish affect how ink behaves. A smooth 90 gsm sheet can handle fountain pens better than a rougher heavier sheet. Learn more in our " + link("sketchbook-paper-weight-explained", "paper weight explainer") + ".",
+        "Ghosting is when you can see the shadow of your writing from the other side. Show-through is more severe, and bleed-through means the ink has soaked through. If it bothers you, write on one side of the page or choose a thicker paper."],
+      ["Build a Simple Daily Writing Habit",
+        "Pick a time and keep it small. Writing three lines every morning is better than planning an hour you never find. Keep the journal and pen in the same place, and use a simple prompt such as one thing you are grateful for, one thing you want to do today, and one thing you noticed.",
+        "If you like planning, you can turn the same notebook into a simple bullet journal. Our " + link("best-bullet-journaling-supplies", "bullet journaling supplies guide") + " explains which pens and tools make that easy."],
+      ["Take Care of Your Journal",
+        "Let ink dry before closing the book, avoid carrying it in a bag with liquids, and use an elastic closure if there is one. If you use fountain pens, test inks on a back page first and consider a blotter sheet. A good journal can last for years, and filling it is the best way to appreciate it."]
+    ],
+    faq: [
+      ["What is the best size for a daily journal?", "A5 is the most popular size because it offers a comfortable writing area and still fits in most bags. Smaller pocket sizes are useful for quick notes."],
+      ["Is dot grid or lined better for journaling?", "Lined paper suits longer writing, while dot grid is better if you want lists, tables and small drawings in the same notebook."],
+      ["Can I use a fountain pen in any journal?", "Not always. Look for smooth, coated paper such as Rhodia or Clairefontaine. See our " + link("best-paper-for-fountain-pens", "fountain pen paper guide") + "."],
+      ["How many pages should a journal have?", "For daily writers, 200 or more pages is a good target. Smaller notebooks fill quickly, which can be motivating."]
+    ],
+    verdict: "If you want one journal that does nearly everything, the Leuchtturm1917 A5 dotted is the best choice. If paper feel matters most, choose the Rhodia Webnotebook. If you are on a budget, the Paperage or Clairefontaine Basics offers good value. Whichever you choose, the best journal is the one you open every day."
+  })
+},
+
+/* ===================== 3. SKETCHBOOKS FOR BEGINNERS ===================== */
+{
+  id: "best-sketchbooks-for-beginners",
+  cat: "sketching", tags: ["products", "sketchbook", "beginners", "paper", "drawing"], img: 0, min: 11,
+  author: AUTHOR, date: "November 26, 2026",
+  title: "Best Sketchbooks for Beginners in 2026: 5 Reliable Picks for Pencil, Ink and Markers",
+  ex: "Choosing a first sketchbook can be confusing. We compare Strathmore, Canson, Moleskine and Stillman & Birn sketchbooks by paper weight, texture and price.",
+  seo_title: "Best Sketchbooks for Beginners (2026): 5 Top Picks",
+  seo_description: "The best sketchbooks for beginners in 2026. Compare Strathmore 400, Canson XL Mix Media, Strathmore 300 and more by paper weight, texture and value.",
+  body: pro({
+    intro: [
+      "A sketchbook is the most important tool you will buy as a beginner. The wrong paper can make pencil feel greasy, ink bleed and erasing a struggle, while the right paper makes drawing enjoyable from the first page. Fortunately, there are several excellent sketchbooks at friendly prices.",
+      "This guide explains which sketchbooks work best for beginners and why. We cover pencil, pen, marker and light wash use, how to read paper specifications, and how to avoid buying an expensive book you are afraid to use."
+    ],
+    take: [
+      "Strathmore 400 Series is the best all-round sketchbook for pencil, pen and charcoal.",
+      "Canson XL Mix Media is the best budget choice if you want to try lighter washes and markers.",
+      "Strathmore 300 Series is a very affordable sketch pad for practice and daily drawing.",
+      "Stillman & Birn is a premium option with thick, durable paper for ink and light washes.",
+      "Choose a sketchbook you are willing to fill with imperfect drawings."
+    ],
+    quick: [["Best overall", "Strathmore 400 Series Sketch Pad"], ["Best for mixed media", "Canson XL Mix Media Pad"], ["Best budget", "Strathmore 300 Series Sketch Pad"], ["Best portable hardbound", "Moleskine Art Sketchbook"], ["Best premium", "Stillman and Birn Alpha Sketchbook"]],
+    img: 0, caption: "The best beginner sketchbook is one you are happy to fill with practice drawings.",
+    noun: "Sketchbooks",
+    how: "We evaluated paper weight, surface texture, durability, binding style and value. We also considered how each sketchbook handles graphite, fineliners and light markers, since most beginners experiment with several tools. Finally, we looked at whether the price encourages you to use the pages freely rather than save them.",
+    items: [
+      { name: "Strathmore 400 Series Sketch Pad", cta: "Check the current price of",
+        a: "The Strathmore 400 Series is a dependable general-purpose sketchbook with a medium tooth that holds graphite well and handles erasing without fuzzing. It is a favourite in classrooms and a natural first sketchbook.",
+        b: "The paper is a good weight for pencil, charcoal, pen and light marker. Heavy wet media will warp it, but for everyday sketching it is hard to beat. It comes in spiral and glue-bound formats and several sizes.",
+        pro: "Versatile, durable, good with graphite and ink, fair price.", con: "Not ideal for wet media or heavy marker layering." },
+      { name: "Canson XL Mix Media Pad", cta: "See",
+        a: "Canson XL Mix Media paper is thicker than ordinary sketch paper and designed to take pencil, ink, light marker and gentle washes. It is a flexible choice if you are still discovering what you like.",
+        b: "The surface has a light texture that grips graphite and colour pencil. Alcohol markers will bleed through, so use marker paper for those. It is good value for the thickness, and the pad format makes it easy to remove sheets.",
+        pro: "Thicker paper, flexible for mixed media, affordable.", con: "Not ideal for alcohol markers." },
+      { name: "Strathmore 300 Series Sketch Pad", cta: "Browse",
+        a: "The Strathmore 300 Series is a lighter, more economical option for practice. It is a good choice for quick gesture drawings, thumbnails and daily warm-ups.",
+        b: "The paper is thinner, so it suits pencil and dry media more than heavy ink. Because the price is low, many beginners feel free to experiment and make mistakes, which is exactly what you need.",
+        pro: "Very affordable, great for practice, widely available.", con: "Thin paper, limited for wet media." },
+      { name: "Moleskine Art Sketchbook", cta: "Look at",
+        a: "A hardbound sketchbook that is easy to carry and feels special. It is useful for outdoor sketching and urban drawing, with a rigid cover that gives you a surface to draw on while standing.",
+        b: "The paper handles pencil and fineliner well. It is a good option if you want a neat, durable sketchbook for travel. Wet media can buckle the pages.",
+        pro: "Portable, hardbound, attractive.", con: "Higher price for the paper, limited for wet media." },
+      { name: "Stillman & Birn Alpha Sketchbook", cta: "Check",
+        a: "Stillman & Birn offers premium hardbound sketchbooks that use thick, durable paper. The Alpha series has a slightly toothy surface that suits pencil, pen and light washes.",
+        b: "It is more expensive, but the paper quality is noticeably higher. If you are committed to sketching and want a book that will handle ink, wash and pencil in a single volume, it is a worthwhile investment.",
+        pro: "Thick, high-quality paper, durable binding, handles ink and wash.", con: "Premium price may feel intimidating." }
+    ],
+    tableTitle: "Beginner sketchbooks compared",
+    cols: ["Sketchbook", "Best for", "Wet media", "Price level"],
+    rows: [
+      ["Strathmore 400", "Pencil, pen, charcoal", "Light only", "Moderate"],
+      ["Canson XL Mix Media", "Mixed media practice", "Light washes", "Budget"],
+      ["Strathmore 300", "Daily practice", "No", "Budget"],
+      ["Moleskine Art", "Travel sketching", "Limited", "Moderate to high"],
+      ["Stillman & Birn Alpha", "Ink and wash", "Yes", "Premium"]
+    ],
+    sections: [
+      ["How to Read Sketchbook Paper Specs",
+        "Paper weight is shown in gsm or pounds. Heavier paper is usually sturdier, but surface texture matters too. Smooth paper suits fine ink lines, while toothy paper grips graphite and colour pencil. Our " + link("sketchbook-paper-weight-explained", "paper weight guide") + " covers this in more detail.",
+        "Look at whether the paper is acid-free, whether it is designed for dry or wet media, and whether the binding lets the book lie flat."],
+      ["Spiral, Hardbound or Pad?",
+        "Spiral books lie flat and let you fold pages back. Hardbound books look neat and are good for travel. Pads let you remove pages, which is helpful for sharing or framing. Choose the format that matches how you draw.",
+        "If you often draw across a spread, avoid a tight glued binding that makes the gutter hard to use."],
+      ["Matching Your Sketchbook to Your Tools",
+        "If you use pencils, read our guide to the " + link("best-mechanical-pencils-for-drawing", "best mechanical pencils for drawing") + ". If you want colour, check which paper holds " + link("best-alcohol-markers-for-artists", "alcohol markers") + " before buying. Marker paper is different from general sketch paper.",
+        "Test new tools on the back page of a sketchbook, and note which tools work in a margin so you remember later."],
+      ["Fill the Sketchbook Without Fear",
+        "Beginners often hold back because a book feels too nice. Pick a price you are comfortable with and give yourself permission to fill pages badly. Date every drawing, include small studies, and keep going. Progress shows up faster than you expect."]
+    ],
+    faq: [
+      ["What size sketchbook is best for beginners?", "A5 or 9 x 12 inches are popular. Smaller books are easier to finish."],
+      ["Can I use markers in a sketchbook?", "Light markers are fine on most mixed-media paper. Alcohol markers usually bleed, so use marker paper."],
+      ["Is expensive paper worth it?", "It can be if you use ink or wash. For pencil practice, an affordable sketchbook works well."],
+      ["Should I buy a spiral sketchbook?", "Spiral books lie flat and are easy to draw in, though the wire can get in the way for spreads."]
+    ],
+    verdict: "For most beginners, the Strathmore 400 Series is the best sketchbook because it handles pencil, pen and charcoal with ease. If you want to experiment with light washes, pick the Canson XL Mix Media. If you want to practise daily at a low price, buy a Strathmore 300 pad. Choose a book that makes you want to draw."
+  })
+},
+
+/* ===================== 4. ALCOHOL MARKERS FOR ARTISTS ===================== */
+{
+  id: "best-alcohol-markers-for-artists",
+  cat: "sketching", tags: ["products", "markers", "alcohol-markers", "drawing"], img: 0, min: 12,
+  author: AUTHOR, date: "November 25, 2026",
+  title: "Best Alcohol Markers for Artists in 2026: Copic, Ohuhu, Prismacolor & More Compared",
+  ex: "Alcohol markers can transform illustrations, manga and sketches. We compare Copic, Ohuhu, Prismacolor, ProMarker and Chartpak AD on blending, nibs, refills and value.",
+  seo_title: "Best Alcohol Markers for Artists (2026): 5 Compared",
+  seo_description: "The best alcohol markers for artists in 2026. Compare Copic Sketch, Ohuhu Honolulu, Prismacolor Premier, ProMarker and Chartpak AD on blending, nibs and value.",
+  body: pro({
+    intro: [
+      "Alcohol markers are loved for their smooth blends, vivid colour and quick drying time. They let illustrators and designers build rich layers without the streaks that water-based markers can leave. The trade-off is cost, because a full set can be a major purchase, which makes choosing the right markers important.",
+      "This guide compares five of the most popular alcohol marker brands for artists. We look at nib types, blending, refillability, colour range and value so you can decide whether to invest in professional markers or start with an affordable set."
+    ],
+    take: [
+      "Copic Sketch is the professional standard thanks to refills, replaceable nibs and a huge colour range.",
+      "Ohuhu Honolulu offers the best value for artists who want large sets at a lower price.",
+      "Prismacolor Premier markers blend nicely, but they are not refillable.",
+      "ProMarker and Chartpak AD markers are strong options for design and illustration.",
+      "Always use marker paper, because standard sketch paper can bleed or feather."
+    ],
+    quick: [["Best professional", "Copic Sketch Markers"], ["Best value set", "Ohuhu Honolulu Alcohol Markers"], ["Best for blending", "Prismacolor Premier Double-Ended Art Markers"], ["Best for illustration", "Winsor and Newton ProMarker"], ["Best for design", "Chartpak AD Markers"]],
+    img: 0, caption: "Alcohol markers reward smooth layering, quality paper and a light touch.",
+    noun: "Alcohol Markers",
+    how: "We compared how smoothly each marker blends, how consistent the colour is, how the nibs behave, and whether the markers can be refilled or have replaceable tips. We also considered colour range, set sizes and overall cost, because artists often need dozens of shades. Finally, we looked at how well each marker suits illustration, manga, concept art and design work.",
+    items: [
+      { name: "Copic Sketch Markers", cta: "Check the current price of",
+        a: "Copic Sketch markers are the professional favourite, and they are popular with manga artists and illustrators. They offer a flexible brush nib and a medium broad chisel nib, with a very wide colour range. They are refillable and the nibs can be replaced.",
+        b: "The ink blends smoothly and layers beautifully on marker paper. Because each marker can be refilled, the long-term cost can be lower than disposable markers. The main drawback is the high upfront price per marker.",
+        pro: "Refillable, replaceable nibs, huge colour range, excellent blending.", con: "Expensive, and buying a full set is a big investment." },
+      { name: "Ohuhu Honolulu Alcohol Markers", cta: "See",
+        a: "Ohuhu markers have become a favourite for artists who want affordable, large sets. The Honolulu line offers a brush nib and a chisel nib, with a broad colour range and a comfortable barrel.",
+        b: "They blend well and perform strongly for the price. They are a great choice for learning layering and colour theory without a professional price. Colour consistency can vary slightly between batches, but most artists find them excellent value.",
+        pro: "Affordable, large sets, brush and chisel nibs.", con: "Not as refinable or long-lasting as pro-level markers." },
+      { name: "Prismacolor Premier Double-Ended Art Markers", cta: "Browse",
+        a: "Prismacolor Premier markers are known for smooth blending and a vivid palette. They have a fine bullet tip and a chisel tip and are popular with illustrators who want rich colour.",
+        b: "They are not refillable, so you replace markers when they run out. They are a good choice if you want strong colour and a reliable brand without moving to Copic.",
+        pro: "Smooth blending, vibrant colour, familiar brand.", con: "Not refillable, and some sets are pricey." },
+      { name: "Winsor and Newton ProMarker", cta: "Look at",
+        a: "ProMarkers are double-ended markers with a fine tip and a broad chisel. They are widely used for illustration and graphic design, and they offer a good colour range.",
+        b: "They blend smoothly and produce even coverage. They are a solid middle-ground option for artists who want a professional feel at a more moderate price.",
+        pro: "Even coverage, professional quality, good colour range.", con: "No brush nib on the standard line." },
+      { name: "Chartpak AD Markers", cta: "Check",
+        a: "Chartpak AD markers are popular with designers and architects, and they have a strong reputation for rich, saturated colour and fast coverage.",
+        b: "They are very pigmented and dry quickly. They are best for artists who want bold colour and clear results, particularly in product and concept design.",
+        pro: "Rich colour, strong coverage, designer favourite.", con: "Smaller colour ranges and higher price." }
+    ],
+    tableTitle: "Alcohol markers compared",
+    cols: ["Marker", "Nib types", "Refillable", "Best for"],
+    rows: [
+      ["Copic Sketch", "Brush and chisel", "Yes", "Professional illustration"],
+      ["Ohuhu Honolulu", "Brush and chisel", "No", "Value and learning"],
+      ["Prismacolor Premier", "Fine and chisel", "No", "Blending and colour"],
+      ["ProMarker", "Fine and chisel", "No", "Illustration and design"],
+      ["Chartpak AD", "Dual", "Limited", "Bold design work"]
+    ],
+    sections: [
+      ["Why Paper Matters for Alcohol Markers",
+        "Alcohol ink soaks through ordinary paper and can bleed into the next page. Marker paper has a coated surface that keeps ink on the top layer and allows smooth blending. Use a sheet of scrap paper behind your drawing and consider a dedicated marker pad. If you are still choosing a pad, start with our " + link("best-sketchbooks-for-beginners", "sketchbook guide") + "."],
+      ["How to Blend Alcohol Markers",
+        "Blending works best when you move quickly and keep the ink wet. Start with your lightest colour, add a medium tone while the first layer is still wet, and finish with the darkest shade. Use a colourless blender to soften edges. Work in small sections so the ink does not dry before you blend.",
+        "Avoid pressing too hard, which damages nibs and can leave streaks. Light, overlapping strokes give smoother results."],
+      ["Building a Starter Colour Palette",
+        "You do not need a full set. A small palette with a few skin tones, greys, a warm and cool shade of each primary and a few darks is enough to learn. Choose a cool grey and a warm grey set for shading, and add colours as you complete projects.",
+        "Pair your markers with fineliners such as the ones in our " + link("best-bullet-journaling-supplies", "supplies guide") + " for crisp outlines that will not smudge."],
+      ["Caring for Your Markers",
+        "Store markers horizontally so ink stays evenly distributed. Always cap them firmly, avoid leaving them in direct sunlight, and keep spare markers for the colours you use most. If you use Copic, buy ink refills and replacement nibs to extend their life."]
+    ],
+    faq: [
+      ["Are alcohol markers better than water-based markers?", "They blend more smoothly and dry fast, but they are more expensive and smell stronger. Water-based markers are easier for beginners."],
+      ["Do alcohol markers work on sketchbook paper?", "They usually bleed through, so use marker paper or a thick mixed-media paper."],
+      ["Are Ohuhu markers good enough for artists?", "Yes, many professionals use them. They are an excellent way to get a wide palette at a reasonable price."],
+      ["Can I mix brands?", "Generally yes, but blending can vary. Test combinations on scrap paper."]
+    ],
+    verdict: "If you want the professional standard and plan to use markers for years, Copic Sketch is the best investment. For most learners, Ohuhu Honolulu offers the best value. Prismacolor, ProMarker and Chartpak AD each suit a particular style. Buy a small set first, use proper marker paper and build your palette gradually."
+  })
+},
+
+/* ===================== 5. BULLET JOURNALING SUPPLIES ===================== */
+{
+  id: "best-bullet-journaling-supplies",
+  cat: "journaling", tags: ["products", "bullet-journal", "journaling", "pens", "beginners"], img: 1, min: 12,
+  author: AUTHOR, date: "November 24, 2026",
+  title: "Best Bullet Journaling Supplies in 2026: The Complete Starter Kit",
+  ex: "Everything you actually need to bullet journal: a dotted notebook, fineliners, highlighters, brush pens, a ruler and washi tape, with honest advice on what to skip.",
+  seo_title: "Best Bullet Journaling Supplies (2026): Starter Kit",
+  seo_description: "The best bullet journaling supplies for 2026: Leuchtturm1917, Micron pens, Zebra Mildliner, Tombow brush pens, rulers and washi tape. A complete starter kit guide.",
+  body: pro({
+    intro: [
+      "Bullet journaling is flexible and forgiving, which is part of its charm. You can use it as a simple task list or a creative planner with monthly spreads, habit trackers and decorative headers. The supplies you choose will shape how enjoyable the process feels.",
+      "This guide breaks down the best bullet journaling supplies for beginners and enthusiasts. We cover notebooks, pens, highlighters, brush pens, rulers and decorative extras, and explain which items are essential and which can wait."
+    ],
+    take: [
+      "A dotted notebook with good paper is the foundation of a bullet journal.",
+      "Sakura Pigma Micron pens are reliable fineliners for headers, boxes and writing.",
+      "Zebra Mildliner highlighters offer soft, muted colours that suit journal pages.",
+      "Tombow Dual Brush Pens are excellent for lettering and colour blocking.",
+      "You do not need many tools to start. A notebook, one pen and a ruler are enough."
+    ],
+    quick: [["Best notebook", "Leuchtturm1917 A5 Dotted Notebook"], ["Best fineliner", "Sakura Pigma Micron Pen Set"], ["Best highlighters", "Zebra Mildliner Double-Ended Highlighters"], ["Best brush pens", "Tombow Dual Brush Pens"], ["Best for neat layouts", "Clear Ruler and Stencil Set for Journaling"]],
+    img: 1, caption: "A bullet journal works best with a small kit that you actually enjoy using.",
+    noun: "Bullet Journaling Supplies",
+    how: "We chose supplies that are reliable, easy to find and useful across many journaling styles. We tested how each item behaves with typical notebook paper, including whether it smudges, bleeds or ghosts, and we focused on tools that help beginners create tidy, readable pages without heavy decoration.",
+    items: [
+      { name: "Leuchtturm1917 A5 Dotted Notebook", cta: "Check the current price of",
+        a: "The Leuchtturm1917 dotted notebook is the classic bullet journal choice. It has numbered pages, an index, two ribbon bookmarks and a back pocket, which are all useful for bullet journaling.",
+        b: "The dot grid gives you structure without lines getting in the way, and the paper handles most fineliners, gel pens and light highlighters. Very wet markers can ghost, so test first.",
+        pro: "Numbered pages, index, ribbons, great dot grid.", con: "Ghosting with wet markers." },
+      { name: "Sakura Pigma Micron Pen Set", cta: "See",
+        a: "Pigma Micron pens are archival fineliners with waterproof, fade-resistant ink. They are a staple for headers, boxes, borders and detailed lettering.",
+        b: "A set with a few sizes, such as 01, 03 and 05, covers writing, outlines and bold headings. They dry quickly and are less likely to smear when you add highlighter on top.",
+        pro: "Waterproof, precise, many sizes, reliable.", con: "Tips can wear down if you press hard." },
+      { name: "Zebra Mildliner Double-Ended Highlighters", cta: "Browse",
+        a: "Mildliners are soft-toned highlighters with a chisel tip and a fine tip. Their muted colours look attractive on journal pages and do not overwhelm your writing.",
+        b: "They are a great way to colour-code tasks, habits or categories. They rarely bleed on good journal paper, though heavy layering can cause some show-through.",
+        pro: "Muted colours, double-ended, pretty palette.", con: "Show-through is possible with repeated layering." },
+      { name: "Tombow Dual Brush Pens", cta: "Look at",
+        a: "Tombow Dual Brush Pens have a flexible brush tip and a fine tip, which makes them popular for hand lettering and decorative headers. The water-based ink blends smoothly.",
+        b: "They are a creative addition, though not essential for a simple bullet journal. Use them sparingly for titles and accents to keep your layout clean.",
+        pro: "Great for lettering, blendable, vibrant.", con: "Can bleed on thin paper." },
+      { name: "Clear Ruler and Stencil Set for Journaling", cta: "Check",
+        a: "A clear ruler helps you draw straight lines for weekly spreads, tables and trackers. Stencils add circles, boxes and icons without free-hand effort.",
+        b: "A simple 6 or 8 inch clear ruler is enough, and stencils are a fun addition if you like symbols. They make pages neat and save time.",
+        pro: "Neat layouts, fast, beginner-friendly.", con: "Stencils can encourage over-decorating." }
+    ],
+    tableTitle: "Bullet journaling supplies compared",
+    cols: ["Supply", "Purpose", "Essential?", "Notes"],
+    rows: [
+      ["Dotted notebook", "Foundation of the journal", "Yes", "Choose smooth, durable paper"],
+      ["Fineliner pens", "Writing and borders", "Yes", "Pigment ink resists smudging"],
+      ["Highlighters", "Colour coding", "Optional", "Soft colours work best"],
+      ["Brush pens", "Lettering and colour", "Optional", "Use sparingly"],
+      ["Ruler and stencils", "Neat layouts", "Helpful", "Keep it simple"]
+    ],
+    sections: [
+      ["The Minimum Kit You Really Need",
+        "A dotted notebook, a single black fineliner and a ruler are enough to start. Add a pencil if you like to sketch layouts before inking. Everything else is optional and can be added as your style develops. For a deeper walkthrough, read our guide on " + link("how-to-start-a-bullet-journal", "how to start a bullet journal") + "."],
+      ["Choosing Pens That Will Not Ghost",
+        "Ghosting happens when ink shows through on the other side of the page. Choose fineliners and gel pens for everyday writing and test highlighters and markers on the back page. If you love fountain pens, look at our " + link("best-paper-for-fountain-pens", "fountain pen paper guide") + " for notebooks that handle wet ink. A reliable gel pen from our " + link("best-gel-pens-for-students", "gel pen guide") + " also works well for daily logging."],
+      ["Simple Layouts to Try First",
+        "A monthly calendar, a weekly spread and a habit tracker cover most needs. Keep each layout simple, and use your ruler to keep lines tidy. If a layout is too fussy, replace it with a plain list. Your bullet journal should save time, not take it.",
+        "Create a key on the first page so you remember your symbols, such as a dot for tasks, a circle for events and a dash for notes."],
+      ["Keep It Sustainable",
+        "Many people abandon bullet journals because layouts become too elaborate. Set a time limit for setting up each spread, reuse layouts that work, and skip decoration on busy weeks. Over time you will discover which supplies you actually use, and you can invest in those."]
+    ],
+    faq: [
+      ["What notebook is best for bullet journaling?", "A dotted A5 notebook with numbered pages and thick paper, such as the Leuchtturm1917, is the classic choice."],
+      ["What pens are best for bullet journals?", "Pigment fineliners and gel pens work well, and highlighters add colour. Test on the back page first."],
+      ["Do I need washi tape and stickers?", "No. They are fun decorations but not necessary. Add them when you feel like it."],
+      ["How much does a bullet journal kit cost?", "A basic kit can cost less than the price of a few coffees, and you can build gradually."]
+    ],
+    verdict: "A great bullet journal does not need a large kit. Start with a Leuchtturm1917 dotted notebook, a few Micron pens and a clear ruler. Add Mildliners and brush pens when you want colour. Keep the system simple enough to use every day, and your journal will stay useful."
+  })
+},
+
+/* ===================== 6. MECHANICAL PENCILS FOR DRAWING ===================== */
+{
+  id: "best-mechanical-pencils-for-drawing",
+  cat: "sketching", tags: ["products", "pencils", "mechanical-pencils", "drawing", "beginners"], img: 0, min: 11,
+  author: AUTHOR, date: "November 23, 2026",
+  title: "Best Mechanical Pencils for Drawing in 2026: 5 Precision Picks for Sketching and Detail",
+  ex: "Mechanical pencils give you consistent lines and no sharpening. We compare the Pentel GraphGear 1000, Staedtler 925 25, Rotring 600, Pentel P205 and Uni Kuru Toga for artists.",
+  seo_title: "Best Mechanical Pencils for Drawing (2026): 5 Picks",
+  seo_description: "The best mechanical pencils for drawing in 2026. Compare Pentel GraphGear 1000, Staedtler 925 25, Rotring 600, Pentel P205 and Uni Kuru Toga for sketching and detail work.",
+  body: pro({
+    intro: [
+      "Mechanical pencils are a favourite for technical drawing, detailed sketching and clean linework. They keep a consistent line width, never need sharpening and are available in many lead sizes. For artists who like precision, a good mechanical pencil is a very satisfying tool.",
+      "This guide compares five mechanical pencils that suit drawing, from budget-friendly options to premium metal pencils. We also explain lead sizes, lead grades and how to choose the right pencil for sketching, comic art or detailed illustration."
+    ],
+    take: [
+      "The Pentel GraphGear 1000 is a favourite for artists who want a comfortable, retractable-tip pencil.",
+      "The Staedtler 925 25 is a classic drafting pencil with a lead hardness indicator.",
+      "The Rotring 600 is a durable all-metal pencil with a premium feel.",
+      "The Pentel P205 is the best budget option.",
+      "Use 0.5 mm for detail and 0.7 or 0.9 mm for broader sketching."
+    ],
+    quick: [["Best overall", "Pentel GraphGear 1000 Mechanical Pencil"], ["Best drafting pencil", "Staedtler 925 25 Mechanical Pencil"], ["Best premium metal", "Rotring 600 Mechanical Pencil"], ["Best budget", "Pentel P205 Mechanical Pencil"], ["Best for long sessions", "Uni Kuru Toga Mechanical Pencil"]],
+    img: 0, caption: "A good mechanical pencil lets you focus on line and shape instead of sharpening.",
+    noun: "Mechanical Pencils",
+    how: "We compared balance, grip comfort, lead support, durability and value. We also looked at how each pencil feels during long drawing sessions and how it handles pressure, since artists often press harder than writers. Lead size options and availability of spare parts were also considered.",
+    items: [
+      { name: "Pentel GraphGear 1000", cta: "Check the current price of",
+        a: "The Pentel GraphGear 1000 is a drafting pencil with a knurled metal grip, a retractable lead pipe and a built-in eraser. It is comfortable, well balanced and sturdy.",
+        b: "The retractable tip protects the pencil in a pocket or case, which is handy for travel. It is a good choice for artists who want a reliable, tactile pencil without the premium price of luxury brands.",
+        pro: "Comfortable grip, retractable tip, durable.", con: "Heavier than plastic pencils." },
+      { name: "Staedtler 925 25", cta: "See",
+        a: "The Staedtler 925 25 is a long-standing drafting pencil with a metal body and a lead hardness indicator. It has a fixed lead sleeve that gives precise lines.",
+        b: "Its balanced weight makes it good for technical drawing and clean linework. The lead grade indicator helps you keep track of which hardness is loaded.",
+        pro: "Precise, lead grade indicator, classic design.", con: "Fixed sleeve is not retractable." },
+      { name: "Rotring 600", cta: "Browse",
+        a: "The Rotring 600 is an all-metal drafting pencil with a premium feel. It has a knurled grip, a firm tip and a solid weight that suits drafting and detailed illustration.",
+        b: "It is a long-lasting tool for artists who prefer a heavier pencil. The price is higher, but it is a durable investment.",
+        pro: "Durable, premium, excellent balance.", con: "More expensive, heavier." },
+      { name: "Pentel P205", cta: "Look at",
+        a: "The Pentel P205 is a simple, inexpensive mechanical pencil with a plastic body and a metal tip. It is a favourite of students and sketchers on a budget.",
+        b: "It is lightweight and dependable, and it is a good starter option. If you lose or break one, replacing it is easy.",
+        pro: "Very affordable, light, reliable.", con: "Plastic body, less premium feel." },
+      { name: "Uni Kuru Toga", cta: "Check",
+        a: "The Uni Kuru Toga rotates the lead as you write, which helps keep the line even and the tip sharp. It is a clever mechanism for long writing and drawing sessions.",
+        b: "Because the lead rotates, you get consistent lines without turning the pencil. It is a good choice for artists who like clean, regular line widths.",
+        pro: "Rotating lead, consistent lines, comfortable.", con: "Rotation is less useful when pressing very hard." }
+    ],
+    tableTitle: "Mechanical pencils for drawing compared",
+    cols: ["Pencil", "Body", "Standout feature", "Best for"],
+    rows: [
+      ["Pentel GraphGear 1000", "Metal and plastic", "Retractable tip", "General drawing"],
+      ["Staedtler 925 25", "Metal", "Lead grade indicator", "Technical drawing"],
+      ["Rotring 600", "All metal", "Weight and durability", "Premium use"],
+      ["Pentel P205", "Plastic", "Low price", "Budget practice"],
+      ["Uni Kuru Toga", "Plastic and metal", "Rotating lead", "Even lines"]
+    ],
+    sections: [
+      ["Choosing Lead Size and Grade",
+        "A 0.5 mm lead is popular for detail and writing. A 0.7 mm lead is more durable and good for sketching, while 0.9 mm gives bolder lines. For grades, HB is a balanced choice, 2B is softer and darker, and H or 2H is harder and lighter. Many artists keep two pencils with different grades so they do not have to change lead."],
+      ["Mechanical Pencils vs Wooden Pencils",
+        "Mechanical pencils give consistent line widths and are convenient for details. Wooden pencils offer broader shading and more variety in line thickness. Many artists use both. For beginners comparing options, our guide to the " + link("beginner-sketching-starter-kit", "beginner sketching starter kit") + " explains how to build a small, versatile toolkit."],
+      ["Techniques for Better Line Control",
+        "Use light pressure to avoid snapping the lead, rotate the pencil occasionally, and keep a spare lead refill nearby. Practice cross-hatching and contour lines to build control. Pair your pencil with a good sketchbook, such as one from our " + link("best-sketchbooks-for-beginners", "sketchbook guide") + ", for smooth, comfortable drawing."],
+      ["Maintenance and Care",
+        "Store your pencil with the tip retracted if possible, clean the lead sleeve gently if it clogs, and keep spare erasers. A well-looked-after pencil can last for years."]
+    ],
+    faq: [
+      ["Are mechanical pencils good for drawing?", "Yes, especially for line work, technical drawing and small details. They are less suited to broad shading."],
+      ["What lead size is best for drawing?", "0.5 mm is popular for detail, while 0.7 mm is a good all-round size."],
+      ["Which lead grade should I use?", "HB is a good start. Use 2B for darker marks and H for light construction lines."],
+      ["Do mechanical pencils smudge?", "Softer leads smudge more than harder leads. Rest your hand on a clean sheet of paper to protect your drawing."]
+    ],
+    verdict: "For most artists, the Pentel GraphGear 1000 is the best mechanical pencil for drawing thanks to its comfort and retractable tip. If you want a classic drafting tool, choose the Staedtler 925 25. For a luxury feel, the Rotring 600 is excellent, and for a budget pick, the Pentel P205 is hard to beat."
+  })
+},
+
+/* ===================== 7. GEL PENS FOR STUDENTS ===================== */
+{
+  id: "best-gel-pens-for-students",
+  cat: "pens", tags: ["products", "gel-pens", "pens", "students", "beginners"], img: 2, min: 10,
+  author: AUTHOR, date: "November 22, 2026",
+  title: "Best Gel Pens for Students in 2026: 6 Smooth, Fast-Drying Pens for Notes and Exams",
+  ex: "A good gel pen makes note-taking faster and neater. We compare the Pilot G2, Uni-ball Signo 207, Zebra Sarasa Clip, Pentel EnerGel, Paper Mate InkJoy and Sakura Gelly Roll.",
+  seo_title: "Best Gel Pens for Students (2026): 6 Top Picks",
+  seo_description: "The best gel pens for students in 2026. Compare Pilot G2, Uni-ball Signo 207, Zebra Sarasa Clip, Pentel EnerGel, Paper Mate InkJoy and Sakura Gelly Roll for notes and exams.",
+  body: pro({
+    intro: [
+      "Students write a lot, and the pen you choose can make a big difference to comfort, neatness and speed. Gel pens offer a smooth glide, bold lines and rich colour, which is why they are so popular for lecture notes, study guides and exam preparation.",
+      "This guide compares six of the best gel pens for students. We cover writing feel, drying time, smudge resistance, grip comfort, refills and price, so you can pick the right pen for your notes."
+    ],
+    take: [
+      "The Pilot G2 is the best all-round gel pen for most students.",
+      "The Uni-ball Signo 207 is a smooth, reliable choice with fade-resistant ink claims from the maker.",
+      "The Zebra Sarasa Clip is a quick-drying pen with a handy clip.",
+      "The Pentel EnerGel dries fast and is helpful for left-handed writers.",
+      "Choose a 0.5 mm tip for small handwriting and 0.7 mm for a bolder line."
+    ],
+    quick: [["Best overall", "Pilot G2 Gel Pens"], ["Best smooth writer", "Uni-ball Signo 207 Gel Pens"], ["Best quick-drying clip pen", "Zebra Sarasa Clip Gel Pens"], ["Best for lefties", "Pentel EnerGel Gel Pens"], ["Best budget", "Paper Mate InkJoy Gel Pens"], ["Best for colour and fun", "Sakura Gelly Roll Pens"]],
+    img: 2, caption: "A comfortable gel pen can make long study sessions feel a little easier.",
+    noun: "Gel Pens",
+    how: "We compared writing smoothness, line consistency, drying time, smudging, grip comfort and price. We also considered refill availability and the range of tip sizes, since students often need pens for both small notes and bolder headings. We kept in mind that students go through pens quickly, so value matters.",
+    items: [
+      { name: "Pilot G2 Gel Pens", cta: "Check the current price of",
+        a: "The Pilot G2 is one of the most popular gel pens in the world. It has a comfortable rubber grip, a retractable design and a smooth, consistent line. It is widely available and comes in several tip sizes.",
+        b: "It is refillable, which reduces waste and cost over time. It is a safe choice for most students, especially for everyday lecture notes.",
+        pro: "Comfortable, refillable, widely available.", con: "Can smear on some papers if you write slowly." },
+      { name: "Uni-ball Signo 207 Gel Pens", cta: "See",
+        a: "The Uni-ball Signo 207 offers a very smooth feel and bold, consistent colour. The maker advertises a fade-resistant ink formula, which is useful for documents you want to keep.",
+        b: "It is a comfortable pen that feels precise on the page. Students who like a crisp, dark line often prefer it.",
+        pro: "Smooth, dark line, reliable.", con: "Tip can feel slightly wet." },
+      { name: "Zebra Sarasa Clip Gel Pens", cta: "Browse",
+        a: "The Zebra Sarasa Clip is a quick-drying gel pen with a sturdy clip that works well on notebooks and folders. It is available in many colours.",
+        b: "The ink dries quickly, so it is a good choice for students who write fast or who are left-handed. The clip makes it easy to attach to a notebook cover.",
+        pro: "Quick-drying, sturdy clip, many colours.", con: "Grip is slim for some hands." },
+      { name: "Pentel EnerGel Gel Pens", cta: "Look at",
+        a: "The Pentel EnerGel uses a quick-drying liquid gel ink that is popular with left-handed writers. It writes smoothly with a bold line.",
+        b: "It is comfortable and reliable for long sessions. The ink is designed to resist smearing, so notes stay neat.",
+        pro: "Fast drying, smooth, good for lefties.", con: "Price can be higher than basic pens." },
+      { name: "Paper Mate InkJoy Gel Pens", cta: "Check",
+        a: "The Paper Mate InkJoy offers a comfortable grip and smooth writing at a budget-friendly price. It is a good option for students who buy pens in bulk.",
+        b: "It is a practical everyday pen that is easy to find in stores. It works well for general notes and homework.",
+        pro: "Affordable, comfortable, easy to find.", con: "Less refined than premium pens." },
+      { name: "Sakura Gelly Roll Pens", cta: "Check",
+        a: "Sakura Gelly Roll pens are known for vibrant colours, including metallic and glitter inks. They are a favourite for study notes, headings and creative journals.",
+        b: "They are a fun way to colour-code notes. They may smudge on some papers, so test before using them for important work.",
+        pro: "Bold colours, creative, great for headings.", con: "Not ideal for fast writing." }
+    ],
+    tableTitle: "Gel pens for students compared",
+    cols: ["Pen", "Tip sizes", "Refillable", "Best for"],
+    rows: [
+      ["Pilot G2", "0.38 to 1.0 mm", "Yes", "Everyday notes"],
+      ["Uni-ball Signo 207", "0.38 to 1.0 mm", "Yes", "Dark, smooth line"],
+      ["Zebra Sarasa Clip", "0.3 to 1.0 mm", "Yes", "Quick-drying notes"],
+      ["Pentel EnerGel", "0.5 to 1.0 mm", "Yes", "Left-handed writers"],
+      ["Paper Mate InkJoy", "0.5 to 0.7 mm", "No", "Budget bulk"],
+      ["Sakura Gelly Roll", "0.3 to 1.0 mm", "No", "Colourful headings"]
+    ],
+    sections: [
+      ["How to Choose the Right Tip Size",
+        "A 0.5 mm tip gives a fine line that suits small handwriting and detailed notes. A 0.7 mm tip is bolder and smoother, which works well for general writing. If you write quickly or in large letters, a 0.7 mm tip may feel more comfortable."],
+      ["Preventing Smudges and Ghosting",
+        "Gel ink can smear if you drag your hand through wet lines. Choose fast-drying pens and let ink dry before turning the page. Left-handed writers can rotate their paper slightly and write from a more comfortable angle. If you use notebooks with thin paper, consider heavier paper from our " + link("best-journals-for-daily-writing", "journal guide") + "."],
+      ["Study Techniques That Pair Well With Gel Pens",
+        "Use one colour for main points, another for definitions and another for examples. Keep your colour system simple so it does not become distracting. Highlight sparingly to keep pages clear. If you want to explore ink further, our " + link("best-fountain-pens-under-25", "fountain pens under $25") + " guide covers an alternative that many students enjoy."],
+      ["Save Money With Refills",
+        "Many gel pens accept refills, which reduces cost and waste. Buy a few refills of your favourite pen and keep the body. If you carry pens in a bag, use a pen case to protect the tips."]
+    ],
+    faq: [
+      ["Are gel pens good for exams?", "Yes, if they dry quickly and do not smudge. Test your pen before exam day."],
+      ["Which gel pen is best for left-handers?", "Fast-drying pens such as the Pentel EnerGel and Zebra Sarasa are popular choices."],
+      ["Do gel pens fade?", "Some inks fade over time. For documents you want to keep, check the manufacturer's information on fade resistance."],
+      ["What is the difference between gel and ballpoint?", "Gel ink is smoother and bolder, while ballpoint ink is more water-resistant and lasts longer."]
+    ],
+    verdict: "For most students, the Pilot G2 is the best gel pen thanks to its comfort, reliability and refills. If you want a darker, smoother line, choose the Uni-ball Signo 207. For quick drying and left-handed writing, the Pentel EnerGel and Zebra Sarasa are excellent. Test a few and pick the one that suits your hand."
+  })
+},
+
+/* ===================== 8. PAPER FOR FOUNTAIN PENS ===================== */
+{
+  id: "best-paper-for-fountain-pens",
+  cat: "paper", tags: ["products", "paper", "fountain-pens", "notebooks", "pens"], img: 3, min: 12,
+  author: AUTHOR, date: "November 21, 2026",
+  title: "Best Paper for Fountain Pens in 2026: 6 Notebooks and Pads That Stop Feathering",
+  ex: "Fountain pens only shine on the right paper. We compare Rhodia, Clairefontaine, Tomoe River, Midori MD, Leuchtturm1917 and HP Premium32 for feathering, bleed-through and drying time.",
+  seo_title: "Best Paper for Fountain Pens (2026): 6 Top Picks",
+  seo_description: "The best paper for fountain pens in 2026. Compare Rhodia, Clairefontaine, Tomoe River, Midori MD, Leuchtturm1917 and HP Premium32 for feathering, bleed-through and ink performance.",
+  body: pro({
+    intro: [
+      "Many beginners blame their pen when the real problem is the paper. Fountain pen ink is wet, and on the wrong paper it feathers, bleeds through and looks muddy. On the right paper, the same pen writes crisp lines and shows off ink colour and shading.",
+      "This guide covers the best paper for fountain pens, from famous premium brands to affordable options. We explain what makes paper fountain-pen friendly, how to test it and which notebooks and pads suit different writing styles."
+    ],
+    take: [
+      "Rhodia and Clairefontaine are the best everyday papers for fountain pens, with smooth, coated surfaces.",
+      "Tomoe River paper is very thin and shows ink sheen beautifully, but it takes longer to dry.",
+      "Midori MD paper is a favourite for its soft texture and good ink behaviour.",
+      "Leuchtturm1917 is a good option for light to medium inks.",
+      "HP Premium32 is an inexpensive paper that handles fountain pen ink surprisingly well."
+    ],
+    quick: [["Best overall", "Rhodia Dot Pad"], ["Best French-style smoothness", "Clairefontaine Triomphe Notebook"], ["Best for ink sheen", "Tomoe River Paper Notebook"], ["Best soft-feel paper", "Midori MD Notebook"], ["Best everyday journal", "Leuchtturm1917 A5 Notebook"], ["Best budget paper", "HP Premium32 Printer Paper"]],
+    img: 3, caption: "The right paper lets fountain pen ink sit crisply on the page instead of spreading.",
+    noun: "Fountain Pen Papers",
+    how: "We looked at how each paper handles feathering, bleed-through, ghosting and drying time. We also considered texture, because some people enjoy a little feedback while others prefer very smooth paper. Price, availability and available formats were also part of the decision.",
+    items: [
+      { name: "Rhodia Dot Pad", cta: "Check the current price of",
+        a: "Rhodia is a classic choice for fountain pen users. The paper is smooth, coated and thick, so ink sits cleanly on the surface with sharp lines and good shading.",
+        b: "The pads are practical for daily writing and drafting. The paper is so smooth that pencil can feel slippery, but for ink writing it is hard to beat.",
+        pro: "Smooth, crisp lines, excellent for fountain pens.", con: "Ink may take a little longer to dry." },
+      { name: "Clairefontaine Triomphe Notebook", cta: "See",
+        a: "Clairefontaine paper is known for being smooth and ink-friendly. The Triomphe notebook has thick paper and a sturdy cover and is popular among pen lovers.",
+        b: "It handles most fountain pen inks well, with minimal feathering. It is a good choice for long handwritten entries.",
+        pro: "Smooth, thick paper, resistant to feathering.", con: "Slightly higher price." },
+      { name: "Tomoe River Paper Notebook", cta: "Browse",
+        a: "Tomoe River paper is famous for being extremely thin yet able to handle fountain pen ink without bleeding. It shows ink sheen and shading beautifully.",
+        b: "It takes longer to dry, so be careful to avoid smearing. The thin paper can show ghosting from the other side, but many users love the way it makes ink look.",
+        pro: "Superb ink sheen, light, handles wet inks.", con: "Slow drying, ghosting." },
+      { name: "Midori MD Notebook", cta: "Look at",
+        a: "Midori MD paper has a soft, creamy feel that many writers enjoy. It is smooth but retains a pleasant bit of texture.",
+        b: "It works well with most inks and gives a natural writing experience. It is a good choice for simple, minimalist journaling.",
+        pro: "Pleasant texture, good ink behaviour.", con: "Cream color changes how some inks look." },
+      { name: "Leuchtturm1917 A5 Notebook", cta: "Check",
+        a: "Leuchtturm1917 is widely available and offers a good all-round paper that handles many fountain pen inks, especially fine to medium nibs.",
+        b: "Very wet inks may show through, but for everyday writing it is a good option. It also has helpful organisational features. See our " + link("best-journals-for-daily-writing", "journals guide") + " for more notebook comparisons.",
+        pro: "Widely available, useful features, solid paper.", con: "Very wet inks can ghost." },
+      { name: "HP Premium32 Printer Paper", cta: "Check",
+        a: "HP Premium32 is a heavier, smooth printer paper that is popular with fountain pen users who want an inexpensive option.",
+        b: "It is not a notebook, but you can use it for practice, drafts or to make your own notebooks. It handles ink surprisingly well for the price.",
+        pro: "Inexpensive, smooth, good for practice.", con: "Loose sheets, less portable." }
+    ],
+    tableTitle: "Fountain pen papers compared",
+    cols: ["Paper", "Feel", "Drying time", "Best for"],
+    rows: [
+      ["Rhodia", "Very smooth", "Moderate", "Everyday ink writing"],
+      ["Clairefontaine", "Smooth", "Moderate", "Long entries"],
+      ["Tomoe River", "Smooth and thin", "Slow", "Ink sheen and shading"],
+      ["Midori MD", "Soft, slight texture", "Moderate", "Minimalist journaling"],
+      ["Leuchtturm1917", "Smooth with tooth", "Moderate", "Daily journaling"],
+      ["HP Premium32", "Smooth", "Moderate", "Budget practice"]
+    ],
+    sections: [
+      ["What Makes Paper Fountain-Pen Friendly?",
+        "Fountain-pen-friendly paper is sized or coated so ink stays on the surface. It resists feathering, which is the spidery spread of ink, and bleed-through. Smooth surfaces tend to give crisp lines, while very absorbent paper pulls ink into the fibres. Weight helps, but coating and finish matter just as much. Our " + link("sketchbook-paper-weight-explained", "paper weight guide") + " explains how gsm relates to performance."],
+      ["How to Test Paper Before You Commit",
+        "Write a few lines with a fine and medium nib, draw a swatch, and leave it to dry. Check the back for show-through and bleed. Try a dark, saturated ink, since pale inks hide problems. If you are testing pens, our " + link("best-fountain-pens-under-25", "budget fountain pen guide") + " lists pens that are easy to try."],
+      ["Ink and Paper Pairings",
+        "Wet inks and broad nibs are harder on paper, while dry inks and fine nibs are gentler. Choose Tomoe River for sheen, Rhodia for crisp lines and Midori MD for a natural feel. If you use lots of shading inks, choose paper that dries slowly enough to show them off."],
+      ["Using Fountain Pens in Bullet Journals",
+        "Bullet journals benefit from smooth paper and quick-drying ink. If you plan to use fountain pens, choose a paper with a coated surface and test your layouts. Our " + link("best-bullet-journaling-supplies", "bullet journaling supplies") + " guide offers more options for layouts and companion tools."]
+    ],
+    faq: [
+      ["Why does my fountain pen feather on paper?", "Absorbent paper pulls ink into its fibres. Choose coated or sized paper and a drier ink or finer nib."],
+      ["Is Tomoe River paper worth it?", "If you love ink sheen and shading, yes. It is thin and slow to dry, so it is not ideal for everyone."],
+      ["Can I use printer paper with fountain pens?", "Some printer papers, such as HP Premium32, work well. Plain office paper often feathers."],
+      ["What is the best paper for beginners?", "Rhodia or Clairefontaine is a safe starting point because of its smooth, forgiving surface."]
+    ],
+    verdict: "For most fountain pen users, Rhodia and Clairefontaine offer the most reliable results. If you love ink sheen, try Tomoe River. For a natural writing feel, choose Midori MD, and for budget practice, HP Premium32 is surprisingly good. Test a few sheets with your favourite ink to find the paper that matches your pen."
+  })
 }
+];
 
 // Load articles from Supabase
 // Newest first. Database rows carry published_at; the built-in articles use their date text.
@@ -688,13 +823,15 @@ async function loadSkinoraArticlesOnce() {
   }
 
   try {
-    const { data: sessionData } = await client.auth.getSession();
-    window.skinoraIsAdmin = !!sessionData.session;
+    // Fetch the admin session and articles in parallel instead of waiting
+    // for the session request to finish before starting the article query.
+    const [sessionResult, articlesResult] = await Promise.all([
+      client.auth.getSession(),
+      client.from("articles").select("*").order("created_at", { ascending: false })
+    ]);
 
-    const { data, error } = await client
-      .from("articles")
-      .select("*")
-      .order("created_at", { ascending: false });
+    window.skinoraIsAdmin = !!sessionResult.data?.session;
+    const { data, error } = articlesResult;
 
     if (error) throw error;
 
@@ -731,25 +868,25 @@ async function loadSkinoraArticlesOnce() {
 }
 
 const cardHTML = (a) => `<article class="a-card">
-  <a class="a-img" href="article.html?id=${a.id}"><img src="${u(a.img, 640)}" alt="${esc(a.title)}" loading="lazy" decoding="async"></a>
+  <a class="a-img" href="article.html?id=${encodeURIComponent(a.id)}"><img src="${u(a.img, 640)}" alt="${esc(a.title)}" loading="lazy" decoding="async"></a>
   <div class="card-meta"><span>${a.cat ? a.cat.toUpperCase() : ''}</span><span>${(a.tags && a.tags[0] ? a.tags[0] : 'GENERAL').toUpperCase()} · ${a.min || 5} MIN</span></div>
-  <h3><a href="article.html?id=${a.id}">${a.title}</a></h3><p>${a.ex || ''}</p>
+  <h3><a href="article.html?id=${encodeURIComponent(a.id)}">${a.title}</a></h3><p>${a.ex || ''}</p>
   <div style="font-size:12px; color:var(--muted); margin-top:10px;">By ${a.author || 'The Day Diary Editorial'} • ${a.date || ''}</div>
-  <a class="text-link" href="article.html?id=${a.id}" style="margin-top:10px;">Read article <span>→</span></a></article>`;
+  <a class="text-link" href="article.html?id=${encodeURIComponent(a.id)}" style="margin-top:10px;">Read article <span>→</span></a></article>`;
 
 // ---- Featured cards on the home page: always the two newest articles ----
 const featureHTML = (a, i) => {
   const tag = (a.tags && a.tags[0] ? a.tags[0] : "guide");
   const cat = a.cat || "guide";
   return `<article class="feature-card">
-  <a class="feature-image${i % 2 ? " feature-image-peach" : ""}" href="article.html?id=${a.id}" aria-label="Read: ${esc(a.title)}">
+  <a class="feature-image${i % 2 ? " feature-image-peach" : ""}" href="article.html?id=${encodeURIComponent(a.id)}" aria-label="Read: ${esc(a.title)}">
     <img src="${u(a.img, 1000)}" alt="${esc(a.title)}" loading="lazy" decoding="async">
     <span class="image-arrow">↗</span>
   </a>
   <div class="card-meta"><span>${cat.toUpperCase()}</span><span>${tag.toUpperCase()}</span></div>
-  <h3><a href="article.html?id=${a.id}">${a.title}</a></h3>
+  <h3><a href="article.html?id=${encodeURIComponent(a.id)}">${a.title}</a></h3>
   <p>${a.ex || ""}</p>
-  <a class="text-link" href="article.html?id=${a.id}">Read the ${cat} guide <span>→</span></a>
+  <a class="text-link" href="article.html?id=${encodeURIComponent(a.id)}">Read the ${cat} guide <span>→</span></a>
 </article>`;
 };
 
@@ -1045,7 +1182,7 @@ document.addEventListener("keydown", (e) => {
         <div class="mini-article-item">
           <div class="mini-thumb"><img src="${u(art.img, 200)}" alt="${esc(art.title)}" loading="lazy"></div>
           <div class="mini-info">
-            <h4><a href="article.html?id=${art.id}">${art.title}</a></h4>
+            <h4><a href="article.html?id=${encodeURIComponent(art.id)}">${art.title}</a></h4>
             <p>${art.ex || ''}</p>
           </div>
         </div>
@@ -1081,8 +1218,8 @@ document.addEventListener("keydown", (e) => {
       } else {
         const articleTitle = `${a.seo_title || a.title} | The Day Diary`;
         const articleDescription = a.seo_description || a.ex || `Read ${a.title} on The Day Diary.`;
-        const articleUrl = `https://themulbeleaf.com/article.html?id=${encodeURIComponent(a.id)}`;
-        const articleImage = new URL(u(a.img, 1400), "https://themulbeleaf.com/").href;
+        const articleUrl = `https://thedaydiary.com/article.html?id=${encodeURIComponent(a.id)}`;
+        const articleImage = new URL(u(a.img, 1400), "https://thedaydiary.com/").href;
         document.title = articleTitle;
         const setMeta = (selector, attr, key, value) => {
           let node = document.head.querySelector(selector);
@@ -1112,7 +1249,7 @@ document.addEventListener("keydown", (e) => {
           headline: a.seo_title || a.title, description: articleDescription, image: [articleImage],
           author: { "@type": /editorial/i.test(a.author || "") ? "Organization" : "Person", name: a.author || "The Day Diary Editorial" },
           articleSection: a.cat || "sketching", keywords: (a.tags || []).join(", "), inLanguage: "en",
-          publisher: { "@type": "Organization", name: "The Day Diary", url: "https://themulbeleaf.com/" },
+          publisher: { "@type": "Organization", name: "The Day Diary", url: "https://thedaydiary.com/" },
           mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
           ...(publishedDate && !Number.isNaN(publishedDate.getTime()) ? { datePublished: publishedDate.toISOString().slice(0, 10), dateModified: (() => { const m = a.updated ? new Date(a.updated) : null; return (m && !Number.isNaN(m.getTime()) ? m : publishedDate).toISOString().slice(0, 10); })() } : {})
         });
@@ -1122,8 +1259,8 @@ document.addEventListener("keydown", (e) => {
         crumbs.textContent = JSON.stringify({
           "@context": "https://schema.org", "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://themulbeleaf.com/" },
-            { "@type": "ListItem", position: 2, name: sectionPage[0], item: "https://themulbeleaf.com/" + sectionPage[1] },
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://thedaydiary.com/" },
+            { "@type": "ListItem", position: 2, name: sectionPage[0], item: "https://thedaydiary.com/" + sectionPage[1] },
             { "@type": "ListItem", position: 3, name: a.title, item: articleUrl }
           ]
         });
