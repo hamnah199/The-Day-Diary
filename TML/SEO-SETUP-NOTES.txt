@@ -1,0 +1,22 @@
+THE DAY DIARY — PERFORMANCE + SEO PACKAGE
+
+IMAGE OPTIMIZATION
+- Local PNG/JPG assets converted to WebP with quality optimization.
+- Oversized photography resized to a practical maximum of 2200px.
+- HTML/CSS/JS references updated to the optimized WebP files.
+- Article and page images are now local, illustrated WebP files in /themulbeleaf, so there are no external image requests.
+- Homepage hero image is marked high priority and decoded asynchronously.
+- Article cards already use lazy loading.
+
+HOSTING CHECKLIST (AFTER DOMAIN PURCHASE)
+1. Enable HTTPS and redirect HTTP to HTTPS at the host.
+2. Enable Brotli or Gzip compression for HTML, CSS, JS, XML and text.
+3. Enable long-lived cache headers for versioned/static images, CSS and JS.
+4. Use a CDN or host edge caching if available.
+5. Keep the sitemap and canonical URLs on the final HTTPS domain.
+6. Test the live website with PageSpeed Insights on mobile and desktop.
+
+IMPORTANT
+- HTTPS does not itself make a site faster.
+- The website's article content is loaded through JavaScript/Supabase; server-side rendering or pre-rendered article pages can further improve crawlability.
+- Do not claim a specific loading score until the site is deployed and tested on its real domain.
