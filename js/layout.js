@@ -127,7 +127,7 @@ document.getElementById("site-footer").outerHTML = `<footer class="site-footer m
 
     <div class="mf-brand">
       <a class="brand" href="index.html" aria-label="The Day Diary home">
-        <img src="./thedaydiary/logo.jpg"
+        <img src="/thedaydiary/logo.jpg"
           alt="The Day Diary logo" decoding="async" loading="lazy">
       </a>
       <p>Honest picks for sketching, journaling and everyday stationery. Simple guides, no hype.</p>
