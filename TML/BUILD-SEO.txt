@@ -1,7 +1,0 @@
-The Day Diary static article pre-render
-
-Cloudflare Pages Build command: node build-articles.js
-Build output directory: / (root)
-Root directory: TML (if the uploaded repository keeps the TML folder; otherwise use the site root)
-
-This script generates static HTML pages in /articles/ from built-in articles and public published Supabase articles, and adds those URLs to sitemap.xml.
