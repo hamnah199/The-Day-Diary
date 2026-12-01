@@ -1,0 +1,9 @@
+wrangler.jsonc
+.assetsignore
+node_modules
+.git
+package.json
+build-articles.js
+CLOUDFLARE-PAGES-BUILD.md
+BUILD-SEO.txt
+SEO-SETUP-NOTES.txt
