@@ -848,14 +848,27 @@ async function loadSkinoraArticlesOnce() {
     const listingColumns = "slug,title,category,tags,featured_image,read_time,author,published_at,created_at,excerpt,status,updated_at,seo_title,seo_description";
     const detailColumns = `${listingColumns},content`;
 
-    const articlesResult = await client
+    // The list always uses the light columns for every article. On an article page
+    // only the article being read also downloads its full content (filtered by slug),
+    // so one heavy article can no longer slow down or break every other article.
+    const listingQuery = client
       .from("articles")
-      .select(isArticleDetailPage ? detailColumns : listingColumns)
+      .select(listingColumns)
       .order("published_at", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false });
+    const detailQuery = isArticleDetailPage
+      ? client.from("articles").select(detailColumns).eq("slug", requestedArticleId).maybeSingle()
+      : Promise.resolve({ data: null, error: null });
 
-    const { data, error } = articlesResult;
-    if (error) throw error;
+    const [listingResult, detailResult] = await Promise.all([listingQuery, detailQuery]);
+    if (listingResult.error) throw listingResult.error;
+    if (detailResult.error) console.warn("Article content could not be loaded:", detailResult.error);
+
+    let data = listingResult.data || [];
+    if (detailResult.data) {
+      data = data.filter(row => row.slug !== requestedArticleId).concat(detailResult.data);
+    }
+    const error = null;
 
     const databaseArticles = (data || []).map(mapDatabaseArticle);
     writeCachedPublicArticles(databaseArticles);
