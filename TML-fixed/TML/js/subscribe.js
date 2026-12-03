@@ -19,7 +19,7 @@
     supabaseUrl: "https://jsdnmyzgsuydssloczpc.supabase.co",
     supabaseKey: "sb_publishable_4Dq3OPhSFEgesT5quwWBTg_QAh6aYWA",
     table: "subscribers",
-    image: "//thedaydiary/img-journaling.webp"
+    image: "./thedaydiary/img-journaling.webp"
   };
   /* --------------------------------------------- */
 
